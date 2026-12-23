@@ -932,7 +932,7 @@
     ch.addEventListener('click', () => {
       focus = ch.dataset.focus;
       chips.forEach(c => c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'));
-      try { localStorage.setItem('fs_focus', focus); } catch (e) {}
+      try { localStorage.setItem('jp_fs_focus', focus); } catch (e) {}
       if (document.getElementById('result').classList.contains('show')) run(false);
     });
   });
@@ -958,9 +958,9 @@
 
     if (save) {
       try {
-        localStorage.setItem('fs_y', String(y));
-        localStorage.setItem('fs_m', String(m));
-        localStorage.setItem('fs_d', String(d));
+        localStorage.setItem('jp_fs_y', String(y));
+        localStorage.setItem('jp_fs_m', String(m));
+        localStorage.setItem('jp_fs_d', String(d));
       } catch (e) {}
     }
 
@@ -1085,14 +1085,14 @@
   });
 
   try {
-    const sf = localStorage.getItem('fs_focus');
+    const sf = localStorage.getItem('jp_fs_focus');
     if (sf && FOCUS_LABELS[sf]) {
       focus = sf;
       chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.focus === sf ? 'true' : 'false'));
     }
-    const sy = localStorage.getItem('fs_y');
-    const sm = localStorage.getItem('fs_m');
-    const sd = localStorage.getItem('fs_d');
+    const sy = localStorage.getItem('jp_fs_y');
+    const sm = localStorage.getItem('jp_fs_m');
+    const sd = localStorage.getItem('jp_fs_d');
     if (sy && sm && sd) {
       ySel.value = sy; mSel.value = sm; dSel.value = sd;
       run(false);
