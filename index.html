@@ -667,6 +667,62 @@
     min-height: 44px;
     font-size: 14px;
   }
+  .mini-label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+  }
+  .catalog {
+    border-radius: 14px;
+    background: var(--fill);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .catalog > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 13px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+  }
+  .catalog > summary::-webkit-details-marker { display: none; }
+  .catalog > summary::after {
+    content: '+';
+    margin-left: auto;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--quiet);
+    line-height: 1;
+  }
+  .catalog[open] > summary::after { content: '−'; }
+  .catalog .cat-n {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .cat-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 2px 12px 14px;
+  }
+  .cat-group h3 {
+    margin: 0 0 8px 2px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .cat-group .cta-chip {
+    background: var(--card);
+    min-height: 48px;
+    padding: 8px 10px;
+  }
+  .cat-group .cta-chip .t { font-size: 13px; }
   @media (max-width: 360px) {
     body { padding-left: 12px; padding-right: 12px; }
     .card, .lock-card { padding: 16px 15px; }
@@ -923,8 +979,132 @@
           <span class="cta-note" id="rec-note">攻める月・守る月と、月ごとの金運・仕事・恋愛スコア</span>
         </a>
       </div>
+      <p class="mini-label">主要サービス</p>
       <div class="cta-grid" id="cta-grid"></div>
-      <p class="rec-help">質問に合う鑑定をいちばん上に表示しています。コピーしたプロフィールと質問は、鑑定ページの質問欄にそのまま貼り付けてください。（自動入力には対応していません）</p>
+
+      <details class="catalog">
+        <summary><span>運勢Wiki のすべてのサービスを見る</span><span class="cat-n">23件</span></summary>
+        <div class="cat-groups">
+          <div class="cat-group">
+            <h3>新年・総合</h3>
+            <div class="cta-grid">
+              <a class="cta-chip" href="https://unsewiki.com/jp/analysis-months?ref=PD7PCEDM&amp;utm_content=jp_web_months" rel="noopener sponsored" target="_blank">
+                <span class="t">2027年の運勢 月別鑑定</span>
+                <span class="s">攻める月・守る月と月ごとの運気</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/saju-total?ref=PD7PCEDM&amp;utm_content=jp_web_saju_total" rel="noopener sponsored" target="_blank">
+                <span class="t">一生の総運</span>
+                <span class="s">生まれた運命を全10章で</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/period-fortune?ref=PD7PCEDM&amp;utm_content=jp_web_period_fortune" rel="noopener sponsored" target="_blank">
+                <span class="t">人生の最盛期（大運）</span>
+                <span class="s">10年ごとの大運を一度に読む</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/saju-worry?ref=PD7PCEDM&amp;utm_content=jp_web_saju_worry" rel="noopener sponsored" target="_blank">
+                <span class="t">お悩み鑑定</span>
+                <span class="s">悩みひとつに精密照準</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/saju?ref=PD7PCEDM&amp;utm_content=jp_web_saju" rel="noopener sponsored" target="_blank">
+                <span class="t">無料命式鑑定（四柱推命）</span>
+                <span class="s">生年月日から命式を読む</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/comprehensive-analysis?ref=PD7PCEDM&amp;utm_content=jp_web_comprehensive" rel="noopener sponsored" target="_blank">
+                <span class="t">総合鑑定 四柱推命×紫微斗数</span>
+                <span class="s">最も精密に読み解く</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/luck-rank?ref=PD7PCEDM&amp;utm_content=jp_web_luck_rank" rel="noopener sponsored" target="_blank">
+                <span class="t">2027運勢ランキング（無料）</span>
+                <span class="s">友達と順位を競う</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/benefactor-map?ref=PD7PCEDM&amp;utm_content=jp_web_benefactor" rel="noopener sponsored" target="_blank">
+                <span class="t">貴人マップ（無料）</span>
+                <span class="s">あなたのまわりの「運を運ぶ人」</span>
+              </a>
+            </div>
+          </div>
+          <div class="cat-group">
+            <h3>お金・仕事</h3>
+            <div class="cta-grid">
+              <a class="cta-chip" href="https://unsewiki.com/jp/wealth?ref=PD7PCEDM&amp;utm_content=jp_web_wealth" rel="noopener sponsored" target="_blank">
+                <span class="t">お金持ちへの道（金運）</span>
+                <span class="s">お金はどの扉から入ってくるのか</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/career?ref=PD7PCEDM&amp;utm_content=jp_web_career" rel="noopener sponsored" target="_blank">
+                <span class="t">仕事運・合格鑑定</span>
+                <span class="s">残るか、動くか。受かるのはいつか</span>
+              </a>
+            </div>
+          </div>
+          <div class="cat-group">
+            <h3>恋愛・相性・復縁</h3>
+            <div class="cta-grid">
+              <a class="cta-chip" href="https://unsewiki.com/jp/love-chronicle?ref=PD7PCEDM&amp;utm_content=jp_web_love" rel="noopener sponsored" target="_blank">
+                <span class="t">恋愛年表</span>
+                <span class="s">いつ、誰と結婚するのか</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/love-compatibility?ref=PD7PCEDM&amp;utm_content=jp_web_compat" rel="noopener sponsored" target="_blank">
+                <span class="t">恋人相性</span>
+                <span class="s">私たち、結ばれる運命？</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/relation-compatibility?ref=PD7PCEDM&amp;utm_content=jp_web_reunion" rel="noopener sponsored" target="_blank">
+                <span class="t">復縁鑑定</span>
+                <span class="s">あの人は、戻ってくる？</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/make-mine?ref=PD7PCEDM&amp;utm_content=jp_web_make_mine" rel="noopener sponsored" target="_blank">
+                <span class="t">恋愛攻略</span>
+                <span class="s">あの人を、自分のものにする方法</span>
+              </a>
+              <a class="cta-chip wide" href="https://unsewiki.com/jp/zimidoushu-compatibility?ref=PD7PCEDM&amp;utm_content=jp_web_zimi_compat" rel="noopener sponsored" target="_blank">
+                <span class="t">紫微斗数 結婚相性</span>
+                <span class="s">この縁は、結婚まで進める？</span>
+              </a>
+            </div>
+          </div>
+          <div class="cat-group">
+            <h3>紫微斗数</h3>
+            <div class="cta-grid">
+              <a class="cta-chip" href="https://unsewiki.com/jp/zimidoushu-worry?ref=PD7PCEDM&amp;utm_content=jp_web_zimi_worry" rel="noopener sponsored" target="_blank">
+                <span class="t">紫微斗数 悩み鑑定</span>
+                <span class="s">十二宮の命盤で深く読む</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/zimidoushu-period?ref=PD7PCEDM&amp;utm_content=jp_web_zimi_period" rel="noopener sponsored" target="_blank">
+                <span class="t">紫微斗数 時運鑑定</span>
+                <span class="s">人生を四つの大限で読む</span>
+              </a>
+            </div>
+          </div>
+          <div class="cat-group">
+            <h3>子ども・家族・風水・人相・タロット</h3>
+            <div class="cta-grid">
+              <a class="cta-chip" href="https://unsewiki.com/jp/child?ref=PD7PCEDM&amp;utm_content=jp_web_child" rel="noopener sponsored" target="_blank">
+                <span class="t">子どもの四柱推命 大百科</span>
+                <span class="s">生まれつきどんな頭の持ち主？</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/parent-child-compatibility?ref=PD7PCEDM&amp;utm_content=jp_web_parent_child" rel="noopener sponsored" target="_blank">
+                <span class="t">親子の相性 四柱推命</span>
+                <span class="s">なぜ片方の言うことだけ聞くの？</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/pregnancy?ref=PD7PCEDM&amp;utm_content=jp_web_pregnancy" rel="noopener sponsored" target="_blank">
+                <span class="t">子宝・妊娠の四柱推命</span>
+                <span class="s">赤ちゃんは、何年の何月に来てくれる？</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/fengshui?ref=PD7PCEDM&amp;utm_content=jp_web_fengshui" rel="noopener sponsored" target="_blank">
+                <span class="t">我が家の風水相性</span>
+                <span class="s">この家、私と相性がいい？</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/face-reading?ref=PD7PCEDM&amp;utm_content=jp_web_face_reading" rel="noopener sponsored" target="_blank">
+                <span class="t">人相鑑定</span>
+                <span class="s">一枚の写真で、顔に表れた五つの運命</span>
+              </a>
+              <a class="cta-chip" href="https://unsewiki.com/jp/tarot?ref=PD7PCEDM&amp;utm_content=jp_web_tarot" rel="noopener sponsored" target="_blank">
+                <span class="t">タロット</span>
+                <span class="s">カードが伝える、あの人の本音</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </details>
+      <p class="rec-help">質問に合う鑑定をいちばん上に表示しています。コピーしたプロフィールと質問は、鑑定ページの質問欄にそのまま貼り付けてください。（自動入力には対応していません）運勢Wiki のすべての鑑定は下の「すべてのサービスを見る」から確認できます。</p>
 
       <div class="disc">本ページの無料診断は生年月日(西暦・旧暦)・出生時刻・お名前の音に基づく参考情報です。外部リンクにはアフィリエイト(PR)が含まれます。 <b>#PR</b></div>
     </div>
