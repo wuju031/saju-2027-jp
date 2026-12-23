@@ -208,6 +208,17 @@
     outline: 2px solid var(--accent);
     outline-offset: 0;
   }
+  .field select option {
+    background-color: #FFFFFF;
+    color: #151122;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fill: #241C3B; }
+    .field select option {
+      background-color: #181229;
+      color: #F5F2FC;
+    }
+  }
   .chips {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
