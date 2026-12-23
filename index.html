@@ -1736,6 +1736,14 @@
   qInput.addEventListener('change', () => {
     if (document.getElementById('result').classList.contains('show')) run(false);
   });
+  let liveTimer = null;
+  function liveRun() {
+    if (!document.getElementById('result').classList.contains('show')) return;
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(() => run(false), 350);
+  }
+  nameInput.addEventListener('input', liveRun);
+  qInput.addEventListener('input', liveRun);
   ySel.addEventListener('change', refreshDays);
   mSel.addEventListener('change', refreshDays);
 
