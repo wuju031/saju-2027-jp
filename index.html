@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2027年 新年運勢・無料四柱推命｜60干支の日柱診断</title>
-<meta name="description" content="生年月日（西暦）だけで、60干支の日柱・2027年丁未年の運気・お金が逃げる癖が1秒で分かる。2027年 新年運勢を無料・登録なしで今すぐ診断。">
+<meta name="description" content="生年月日（西暦・旧暦）と出生時刻、お名前から、60干支の日柱・時柱、2027年丁未年の運気、お金が逃げる癖、名前の響きと相性まで1秒で分かる。2027年 新年運勢を無料・登録なしで今すぐ診断。">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#F7F5FB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120A25" media="(prefers-color-scheme: dark)">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="2027年 新年運勢 無料診断">
 <meta property="og:title" content="2027年 新年運勢・無料四柱推命｜60干支の日柱診断">
-<meta property="og:description" content="生年月日（西暦）だけで、60干支の日柱・2027年丁未年の運気・お金が逃げる癖が1秒で分かる。無料・登録なしで今すぐ診断。">
+<meta property="og:description" content="生年月日（西暦・旧暦）と出生時刻、お名前から、60干支の日柱・時柱、2027年丁未年の運気、名前の響きと相性まで1秒で分かる。無料・登録なしで今すぐ診断。">
 <meta property="og:url" content="https://wuju031.github.io/saju-2027-jp/">
 <meta property="og:image" content="https://wuju031.github.io/saju-2027-jp/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="2027年 新年運勢 無料四柱推命・日柱診断">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2027年 新年運勢・無料四柱推命｜60干支の日柱診断">
-<meta name="twitter:description" content="生年月日（西暦）だけで、60干支の日柱・2027年丁未年の運気・お金が逃げる癖が1秒で分かる。">
+<meta name="twitter:description" content="生年月日（西暦・旧暦）と出生時刻、お名前から、60干支の日柱・時柱、2027年丁未年の運気、名前の響きと相性まで1秒で分かる。">
 <meta name="twitter:image" content="https://wuju031.github.io/saju-2027-jp/og-image.png">
 <style>
   :root {
@@ -542,6 +542,131 @@
     white-space: nowrap;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .field input[type="text"], .field textarea {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 12px;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 62px;
+    line-height: 1.55;
+    font-weight: 500;
+  }
+  .field input[type="text"]::placeholder, .field textarea::placeholder {
+    color: var(--quiet);
+    font-weight: 400;
+    opacity: .85;
+  }
+  .field input[type="text"]:focus, .field textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+  }
+  .chips.two { grid-template-columns: repeat(2, 1fr); }
+  .field-hint {
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+  .privacy-note {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--quiet);
+  }
+  .result-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text);
+    white-space: nowrap;
+    box-shadow: inset 0 0 0 1px var(--gold-soft);
+  }
+  .pill.key {
+    background: var(--key);
+    color: var(--on-key);
+    box-shadow: none;
+  }
+  .pill[hidden] { display: none; }
+  .name-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .name-head strong {
+    display: inline;
+    margin: 0;
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .grade {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .grade.good { background: rgba(22, 138, 91, .14); color: var(--green); }
+  .grade.ok { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+  .grade.warn { background: rgba(217, 56, 58, .12); color: var(--red); }
+  .name-line { display: block; }
+  .name-line + .name-line { margin-top: 4px; }
+  .name-note {
+    margin: 8px 0 0;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--quiet);
+  }
+  .name-hint {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--quiet);
+  }
+  .tip span { display: block; }
+  .rec-flag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    margin: 0 0 6px 2px;
+  }
+  .rec-help {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--quiet);
+  }
+  .cta-main .cta-tag { white-space: normal; }
+  .info-copy {
+    min-height: 44px;
+    font-size: 14px;
+  }
   @media (max-width: 360px) {
     body { padding-left: 12px; padding-right: 12px; }
     .card, .lock-card { padding: 16px 15px; }
@@ -559,14 +684,37 @@
       <h1 class="hero-title"><em>2027年</em> 新年運勢 無料診断</h1>
       <span class="hero-orb" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 8 L38 25.2 L56 32 L38 38.8 L32 56 L26 38.8 L8 32 L26 25.2 Z"/></svg></span>
     </div>
-    <div class="hero-sub">生年月日（西暦）だけで、60干支の日柱・丁未年の運気・お金が逃げる癖が1秒で分かる。</div>
+    <div class="hero-sub">生年月日（西暦・旧暦）と出生時刻、お名前から、60干支の日柱・時柱、2027年丁未年の運気、お金が逃げる癖、名前の響きと相性まで無料で分かる。</div>
   </div>
 
   <div class="card">
     <h2 class="card-title">
-      <span>生年月日を入力（西暦）</span>
+      <span>生年月日・出生時刻を入力</span>
       <span class="card-sub">無料・端末内のみ保存</span>
     </h2>
+
+    <div class="field">
+      <label for="name">お名前・ニックネーム（任意）</label>
+      <input id="name" type="text" maxlength="20" placeholder="例：ゆうき（空欄可）" autocomplete="off" enterkeyhint="done">
+      <p class="field-hint">お名前を入れると、名前の響きタイプと日柱との相性もチェックできます。</p>
+    </div>
+
+    <div class="field">
+      <label id="gender-label">性別</label>
+      <div class="chips two" role="group" aria-labelledby="gender-label" id="gender-chips">
+        <button type="button" class="chip" data-gender="F" aria-pressed="true">女性</button>
+        <button type="button" class="chip" data-gender="M" aria-pressed="false">男性</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label id="cal-label">暦（こよみ）</label>
+      <div class="chips two" role="group" aria-labelledby="cal-label" id="cal-chips">
+        <button type="button" class="chip" data-cal="solar" aria-pressed="true">西暦</button>
+        <button type="button" class="chip" data-cal="lunar" aria-pressed="false">旧暦</button>
+      </div>
+      <p class="field-hint">旧暦を選ぶと西暦に換算して日柱を計算します。（平月ベース）</p>
+    </div>
 
     <div class="date-grid">
       <div class="field">
@@ -584,6 +732,30 @@
     </div>
 
     <div class="field">
+      <label for="hour">出生時刻（任意）</label>
+      <select id="hour">
+        <option value="-1">不明（わからない）</option>
+        <option value="0">子時 23:00〜00:59</option>
+        <option value="1">丑時 01:00〜02:59</option>
+        <option value="2">寅時 03:00〜04:59</option>
+        <option value="3">卯時 05:00〜06:59</option>
+        <option value="4">辰時 07:00〜08:59</option>
+        <option value="5">巳時 09:00〜10:59</option>
+        <option value="6">午時 11:00〜12:59</option>
+        <option value="7">未時 13:00〜14:59</option>
+        <option value="8">申時 15:00〜16:59</option>
+        <option value="9">酉時 17:00〜18:59</option>
+        <option value="10">戌時 19:00〜20:59</option>
+        <option value="11">亥時 21:00〜22:59</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="q">いま気になること・質問（任意）</label>
+      <textarea id="q" rows="2" maxlength="120" placeholder="例：2027年に転職してもいいですか？／元彼と復縁できますか？"></textarea>
+    </div>
+
+    <div class="field">
       <label id="focus-label">いま一番気になること</label>
       <div class="chips" role="group" aria-labelledby="focus-label">
         <button type="button" class="chip" data-focus="work" aria-pressed="true">仕事・転職</button>
@@ -594,16 +766,23 @@
 
     <div class="err" id="err">存在しない日付です。日付を選び直してください。</div>
     <button type="button" class="btn-main" id="go">2027年の運勢を無料で診断する</button>
+    <p class="privacy-note">入力内容はこの端末（localStorage）にのみ保存され、外部サーバーには送信されません。</p>
   </div>
 
   <div class="result" id="result">
     <div class="card">
+      <div class="result-title" id="r-name-title">2027年 新年運勢</div>
       <div class="id-row">
         <div>
           <div class="big-type" id="r-title">甲戌日（きのえいぬ）</div>
           <div class="big-meta" id="r-meta">戌年（いぬどし）・1991年5月15日（西暦）</div>
         </div>
         <div class="badge" id="r-badge">直進・開拓タイプ</div>
+      </div>
+
+      <div class="badge-row">
+        <span class="pill key" id="r-hour-badge">時柱 丙午</span>
+        <span class="pill" id="r-daeun-badge">大運 順行</span>
       </div>
 
       <p class="one-liner" id="r-hook"></p>
@@ -617,6 +796,14 @@
         <div class="tip trap">
           <strong>お金と人間関係でうっかり削られる癖</strong>
           <span id="r-weakness"></span>
+        </div>
+        <div class="tip" id="hour-tip">
+          <strong id="hour-tip-label">時柱・晩年と後半のひとこと</strong>
+          <span id="r-hour-point"></span>
+        </div>
+        <div class="tip" id="daeun-tip">
+          <strong id="r-daeun-tip-label">大運・後半の流れひとこと</strong>
+          <span id="r-daeun-point"></span>
         </div>
       </div>
 
@@ -638,6 +825,17 @@
           <div class="v" id="r-caution"></div>
         </div>
       </div>
+
+      <div class="tip name-card" id="name-card" hidden>
+        <div class="name-head">
+          <strong>名前の響き診断</strong>
+          <span class="grade ok" id="name-grade">バランス型</span>
+        </div>
+        <span class="name-line" id="r-name-1"></span>
+        <span class="name-line" id="r-name-2"></span>
+        <p class="name-note">※ 名前の響き診断は、ひらがな・カタカナ・ローマ字の音の傾向から見る無料の目安です。漢字の画数・姓名判断の詳細は有料レポートでご確認ください。</p>
+      </div>
+      <p class="name-hint" id="name-hint">お名前を入れると、名前の響きタイプと2027年のワンポイントも見られます。</p>
     </div>
 
     <div class="card">
@@ -686,7 +884,7 @@
     </div>
 
     <div class="lock-card">
-      <h2 class="lock-title">ここから先は、生まれた時刻と八字の命式で見てこそ当たります</h2>
+      <h2 class="lock-title">ここから先は、八字の命式と大運まで見てこそ当たります</h2>
 
       <div class="lock-row">
         <div>
@@ -712,35 +910,23 @@
         <span class="lock-pill">詳しく見る</span>
       </div>
 
-      <a class="cta cta-main" href="https://unsewiki.com/jp/analysis-months?ref=PD7PCEDM&amp;utm_content=jp_web_months" rel="noopener sponsored" target="_blank">
-        <span class="cta-tag">2027年 新年運勢 月別鑑定を見る</span>
-        <span class="cta-note">攻める月・守る月と、月ごとの金運・仕事・恋愛スコア</span>
-      </a>
+      <button type="button" class="btn-copy info-copy" id="copy-info">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1.2"/><path d="M8 5H6.5A1.5 1.5 0 0 0 5 6.5v13A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 17.5 5H16"/><path d="M9 11h6M9 15h4"/></svg>
+        <span id="copy-info-label">私の情報＋質問をコピー</span>
+      </button>
+      <p class="copy-note" id="copy-info-note" role="status" aria-live="polite"></p>
 
-      <div class="cta-grid">
-        <a class="cta-chip" href="https://unsewiki.com/jp/wealth?ref=PD7PCEDM&amp;utm_content=jp_web_wealth" rel="noopener sponsored" target="_blank">
-          <span class="t">金運・お金の流れ</span>
-          <span class="s">入り口と、お金が逃げる癖</span>
-        </a>
-        <a class="cta-chip" href="https://unsewiki.com/jp/career?ref=PD7PCEDM&amp;utm_content=jp_web_career" rel="noopener sponsored" target="_blank">
-          <span class="t">仕事・転職タイミング</span>
-          <span class="s">動く月と、待つべき月</span>
-        </a>
-        <a class="cta-chip" href="https://unsewiki.com/jp/love-chronicle?ref=PD7PCEDM&amp;utm_content=jp_web_love" rel="noopener sponsored" target="_blank">
-          <span class="t">恋愛・結婚時期</span>
-          <span class="s">出会いと結婚の年</span>
-        </a>
-        <a class="cta-chip" href="https://unsewiki.com/jp/love-compatibility?ref=PD7PCEDM&amp;utm_content=jp_web_compat" rel="noopener sponsored" target="_blank">
-          <span class="t">恋人相性鑑定</span>
-          <span class="s">二人の命式を重ねて読む</span>
-        </a>
-        <a class="cta-chip wide" href="https://unsewiki.com/jp/relation-compatibility?ref=PD7PCEDM&amp;utm_content=jp_web_reunion" rel="noopener sponsored" target="_blank">
-          <span class="t">復縁鑑定</span>
-          <span class="s">戻る可能性と、連絡のベストタイミング</span>
+      <div>
+        <p class="rec-flag" id="rec-flag">おすすめ</p>
+        <a class="cta cta-main" id="rec-cta" href="https://unsewiki.com/jp/analysis-months?ref=PD7PCEDM&amp;utm_content=jp_web_months" rel="noopener sponsored" target="_blank">
+          <span class="cta-tag" id="rec-tag">2027年 新年運勢 月別鑑定を見る</span>
+          <span class="cta-note" id="rec-note">攻める月・守る月と、月ごとの金運・仕事・恋愛スコア</span>
         </a>
       </div>
+      <div class="cta-grid" id="cta-grid"></div>
+      <p class="rec-help">質問に合う鑑定をいちばん上に表示しています。コピーしたプロフィールと質問は、鑑定ページの質問欄にそのまま貼り付けてください。（自動入力には対応していません）</p>
 
-      <div class="disc">本ページの無料診断は生年月日(西暦)に基づく参考情報です。外部リンクにはアフィリエイト(PR)が含まれます。 <b>#PR</b></div>
+      <div class="disc">本ページの無料診断は生年月日(西暦・旧暦)・出生時刻・お名前の音に基づく参考情報です。外部リンクにはアフィリエイト(PR)が含まれます。 <b>#PR</b></div>
     </div>
   </div>
 </div>
@@ -925,17 +1111,134 @@
   };
 
   const CANONICAL_URL = 'https://wuju031.github.io/saju-2027-jp/';
-  let focus = 'work';
-  let lastResult = null;
-  const chips = document.querySelectorAll('.chip');
-  chips.forEach(ch => {
-    ch.addEventListener('click', () => {
-      focus = ch.dataset.focus;
-      chips.forEach(c => c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'));
-      try { localStorage.setItem('jp_fs_focus', focus); } catch (e) {}
-      if (document.getElementById('result').classList.contains('show')) run(false);
-    });
+
+  // 旧暦 → 西暦の表（韓国天文研究院の旧暦データ、1955〜2008の平月）
+  // [旧暦1月1日の西暦 月, 日, 平月30日のビットマスク(1〜12月), 閏月の月(0=なし), 閏月の日数]
+  const LUNAR_START = 1955;
+  const LUNAR_TABLE = [
+    [1, 24, 0xea1, 3, 30], [2, 12, 0xd4a, 0, 0], [1, 31, 0xd95, 8, 29], [2, 19, 0xa96, 0, 0], [2, 8, 0x556, 0, 0],
+    [1, 28, 0x575, 6, 29], [2, 15, 0xad5, 0, 0], [2, 5, 0x6d2, 0, 0], [1, 25, 0x755, 4, 29], [2, 13, 0xea5, 0, 0],
+    [2, 2, 0xe4a, 0, 0], [1, 22, 0x64e, 3, 29], [2, 9, 0xa9b, 0, 0], [1, 30, 0xad6, 7, 29], [2, 17, 0x56a, 0, 0],
+    [2, 6, 0xb59, 0, 0], [1, 27, 0xbb2, 5, 29], [2, 15, 0x752, 0, 0], [2, 3, 0x725, 0, 0], [1, 23, 0xb2b, 4, 29],
+    [2, 11, 0xa4b, 0, 0], [1, 31, 0x9ab, 8, 29], [2, 18, 0x2ad, 0, 0], [2, 7, 0x56b, 0, 0], [1, 28, 0x5a9, 6, 30],
+    [2, 16, 0xda9, 0, 0], [2, 5, 0xd92, 0, 0], [1, 25, 0xd95, 4, 29], [2, 13, 0xd25, 0, 0], [2, 2, 0xe4d, 10, 29],
+    [2, 20, 0xa56, 0, 0], [2, 9, 0x2b6, 0, 0], [1, 29, 0xaed, 6, 29], [2, 18, 0x6d4, 0, 0], [2, 6, 0xda9, 0, 0],
+    [1, 27, 0xed2, 5, 29], [2, 15, 0xe92, 0, 0], [2, 4, 0xd26, 0, 0], [1, 23, 0x52e, 3, 29], [2, 10, 0xa57, 0, 0],
+    [1, 31, 0x9b6, 8, 29], [2, 19, 0xb5a, 0, 0], [2, 8, 0x6d4, 0, 0], [1, 28, 0x769, 5, 29], [2, 16, 0x749, 0, 0],
+    [2, 5, 0x693, 0, 0], [1, 24, 0xa97, 4, 29], [2, 12, 0x52b, 0, 0], [2, 1, 0xa5b, 0, 0], [1, 22, 0xaae, 2, 29],
+    [2, 9, 0x36a, 0, 0], [1, 29, 0xdd5, 7, 29], [2, 18, 0xba4, 0, 0], [2, 7, 0xb49, 0, 0]
+  ];
+
+  const HOUR_NAMES = ['子時', '丑時', '寅時', '卯時', '辰時', '巳時', '午時', '未時', '申時', '酉時', '戌時', '亥時'];
+  const HOUR_RANGES = ['23:00〜00:59', '01:00〜02:59', '03:00〜04:59', '05:00〜06:59', '07:00〜08:59', '09:00〜10:59', '11:00〜12:59', '13:00〜14:59', '15:00〜16:59', '17:00〜18:59', '19:00〜20:59', '21:00〜22:59'];
+
+  // 時支ごとの晩年・後半のひとこと
+  const HOUR_POINT = [
+    '晩年も頭が冴えて新しいことを好みますが、夜更かしで悩みを抱え込むと睡眠と健康から離れていきます。',
+    '晩年はコツコツ貯めた資産と信頼が頼もしい支えに。ただし倹約しすぎると体まで削ってしまいます。',
+    '後半も新しい場を切り拓く力が生きていますが、ひとりで走り続けず後の人に道を譲るのがカギです。',
+    '晩年は趣味と人付き合いの感性が輝きますが、頼まれごとを全部引き受けて自分の時間を失わないこと。',
+    '後半は積み重ねた経験が財産に変わる時。未練を整理して住まいや仕事を設計し直すと大きく開けます。',
+    '晩年もやりたいことと表現欲が尽きず退屈しませんが、熱を冷ます趣味をひとつ持っておきましょう。',
+    '後半も存在感が続いて人が絶えません。血圧と体力の管理さえ押さえれば華やかな老後になります。',
+    '晩年は家と家族を整える手つきが光ります。片付けを楽しみつつ、先送りにしたことをその都度終えること。',
+    '後半も体と頭が機敏で新しいことを始めやすい時期。広げた分だけ締めくくる習慣が安らぎを分けます。',
+    '晩年は自分の基準と品格が保たれ、粋な暮らしに。こだわりを少しゆるめると人がさらに寄ります。',
+    '後半は守り続けた家族や仲間がしっかりした塀になります。責任はここで下ろし、自分の分も大切に。',
+    '晩年は懐の深さで周りを包む福があります。よく休むことが長寿の秘訣です。'
+  ];
+
+  const DAEUN_POINT = {
+    forward: '大運は順行。流れに乗って前へ進むタイプで、来たチャンスは迷わずつかむほど実りが大きくなります。',
+    backward: '大運は逆行。足元を固め、これまでの蓄積を掘り起こすタイプで、焦らず土台を厚くするほど大きく伸びます。'
+  };
+
+  // 名前の響きタイプ（母音）: 0=あ 1=い 2=う 3=え 4=お
+  // 音の五行は簡易ルール: あ=火 い=木 う=水 え=金 お=土（0=木 1=火 2=土 3=金 4=水）
+  const VOWEL_TYPE = [
+    { kana: 'あ', name: '明るく開放的', imp: '明るく開放的な印象', elem: 1, advice: '2027年は「あ」の開く力を活かして、挨拶と発信を増やすとご縁が広がります。' },
+    { kana: 'い', name: '繊細で知性的', imp: '繊細で知性的な印象', elem: 0, advice: '2027年は「い」の感性を活かして、学びや発信を細く長く続けると実りが増えます。' },
+    { kana: 'う', name: '落ち着きと芯の強さ', imp: '落ち着きと芯の強さが伝わる印象', elem: 4, advice: '2027年は「う」の落ち着きを活かして、慌てず土台を固めると信頼が積み上がります。' },
+    { kana: 'え', name: '上品で洗練', imp: '上品で洗練された印象', elem: 3, advice: '2027年は「え」の洗練を活かして、見た目と言葉を整えると評価が上がります。' },
+    { kana: 'お', name: '包容力と存在感', imp: '包容力と存在感のある印象', elem: 2, advice: '2027年は「お」の包容力を活かして、人の話を聞く場を増やすと運が回り始めます。' }
+  ];
+  const ELEM_KJ = ['木', '火', '土', '金', '水'];
+  const NAME_GRADE_TEXT = { good: '相性良好', ok: 'バランス型', warn: '意識ポイントあり' };
+
+  const VOWEL_ROWS = 'あかさたなはまやらわがざだばぱぁ|いきしちにひみりぎじぢびぴゐぃ|うくすつぬふむゆるぐずづぶぷゔぅ|えけせてねへめれげぜでべぺゑぇ|おこそとほもよろをごぞどぼぽをぉ';
+  const KANA_VOWEL = {};
+  VOWEL_ROWS.split('|').forEach(function(row, vi) {
+    for (const ch of row) KANA_VOWEL[ch] = vi;
   });
+
+  // 質問キーワード → おすすめ分類
+  const Q_RULES = [
+    { cat: 'career', focus: 'work', re: /仕事|転職|昇進|就職|キャリア|面接|年収|退職|職場/ },
+    { cat: 'wealth', focus: 'money', re: /お金|金運|投資|財産|副業|収入|貯金|借金|ビジネス|事業|給料|宝くじ/ },
+    { cat: 'reunion', focus: 'love', re: /復縁|元彼|元カノ|元カレ|よりを戻|ヨリを戻|やり直|再会|別れ/ },
+    { cat: 'compat', focus: 'love', re: /相性|結婚|恋人|相手|配偶者|旦那|夫|妻|パートナー|彼氏|彼女|婚活/ },
+    { cat: 'love', focus: 'love', re: /恋愛|出会い|ご縁|片思い|お見合い|告白|デート|好きな人/ }
+  ];
+
+  const CTA = {
+    months: { tag: '2027年 新年運勢 月別鑑定を見る', note: '攻める月・守る月と、月ごとの金運・仕事・恋愛スコア', title: '月別の運気カレンダー', sub: '攻める月・守る月', href: 'https://unsewiki.com/jp/analysis-months?ref=PD7PCEDM&utm_content=jp_web_months' },
+    wealth: { tag: '2027年の金運・お金の流れを詳しく見る', note: '入り口と、お金が逃げる癖', title: '金運・お金の流れ', sub: '入り口と、お金が逃げる癖', href: 'https://unsewiki.com/jp/wealth?ref=PD7PCEDM&utm_content=jp_web_wealth' },
+    career: { tag: '仕事・転職タイミングを詳しく見る', note: '動く月と、待つべき月', title: '仕事・転職タイミング', sub: '動く月と、待つべき月', href: 'https://unsewiki.com/jp/career?ref=PD7PCEDM&utm_content=jp_web_career' },
+    love: { tag: '恋愛・結婚時期を詳しく見る', note: '出会いと結婚の年', title: '恋愛・結婚時期', sub: '出会いと結婚の年', href: 'https://unsewiki.com/jp/love-chronicle?ref=PD7PCEDM&utm_content=jp_web_love' },
+    compat: { tag: '恋人相性を詳しく見る', note: '二人の命式を重ねて読む', title: '恋人相性鑑定', sub: '二人の命式を重ねて読む', href: 'https://unsewiki.com/jp/love-compatibility?ref=PD7PCEDM&utm_content=jp_web_compat' },
+    reunion: { tag: '復縁鑑定を詳しく見る', note: '戻る可能性と、連絡のベストタイミング', title: '復縁鑑定', sub: '戻る可能性と、連絡のベストタイミング', href: 'https://unsewiki.com/jp/relation-compatibility?ref=PD7PCEDM&utm_content=jp_web_reunion' }
+  };
+  const CTA_GRID_ORDER = ['career', 'wealth', 'love', 'compat', 'reunion', 'months'];
+  const CAT_TO_CTA = { career: 'career', wealth: 'wealth', reunion: 'reunion', compat: 'compat', love: 'love' };
+
+  const nameInput = document.getElementById('name');
+  const qInput = document.getElementById('q');
+  const hourSel = document.getElementById('hour');
+  const genderChips = document.querySelectorAll('#gender-chips .chip');
+  const calChips = document.querySelectorAll('#cal-chips .chip');
+  const chips = document.querySelectorAll('.chip[data-focus]');
+  let focus = 'work';
+  let chipFocus = 'work';
+  let gender = 'F';
+  let cal = 'solar';
+  let lastResult = null;
+
+  function lunarMonthDays(y, m) {
+    const row = LUNAR_TABLE[y - LUNAR_START];
+    if (!row) return 30;
+    return (row[2] >> (m - 1)) & 1 ? 30 : 29;
+  }
+
+  function lunarToSolar(ly, lm, ld) {
+    const i = ly - LUNAR_START;
+    if (i < 0 || i >= LUNAR_TABLE.length) return null;
+    const row = LUNAR_TABLE[i];
+    const len = (row[2] >> (lm - 1)) & 1 ? 30 : 29;
+    if (ld < 1 || ld > len) return null;
+    let days = ld - 1;
+    for (let m = 1; m < lm; m++) days += (row[2] >> (m - 1)) & 1 ? 30 : 29;
+    if (row[3] && row[3] < lm) days += row[4];
+    const t = Date.UTC(ly, row[0] - 1, row[1]) + days * 86400000;
+    const dt = new Date(t);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+  }
+
+  function refreshDays() {
+    const y = parseInt(ySel.value, 10);
+    const m = parseInt(mSel.value, 10);
+    if (!y || !m) return;
+    const maxD = cal === 'lunar' ? lunarMonthDays(y, m) : new Date(y, m, 0).getDate();
+    const cur = parseInt(dSel.value, 10) || 1;
+    if (dSel.options.length !== maxD) {
+      dSel.innerHTML = '';
+      for (let d = 1; d <= maxD; d++) {
+        const o = document.createElement('option');
+        o.value = d; o.textContent = d + '日';
+        dSel.appendChild(o);
+      }
+    }
+    dSel.value = String(Math.min(cur, maxD));
+  }
 
   function calcDayOffset(y, m, d) {
     // 1900-01-01 = 甲戌(きのえいぬ)日 (十干 0=甲、十二支 10=戌)
@@ -944,38 +1247,178 @@
     return Math.round((cur - ref) / 86400000);
   }
 
+  function toHiragana(s) {
+    let out = '';
+    for (const ch of s) {
+      const c = ch.codePointAt(0);
+      if (c >= 0x30A1 && c <= 0x30F6) out += String.fromCodePoint(c - 0x60);
+      else out += ch;
+    }
+    return out;
+  }
+
+  function analyzeName(rawName, dayElem) {
+    const s = rawName.trim();
+    const hira = toHiragana(s);
+    const vowels = [];
+    for (const ch of hira) {
+      if (Object.prototype.hasOwnProperty.call(KANA_VOWEL, ch)) vowels.push(KANA_VOWEL[ch]);
+    }
+    let source = 'kana';
+    if (!vowels.length) {
+      const lower = hira.toLowerCase();
+      if (/[a-z]/.test(lower)) {
+        source = 'romaji';
+        for (const ch of lower) {
+          const vi = 'aeiou'.indexOf(ch);
+          if (vi >= 0) vowels.push(vi);
+        }
+      }
+    }
+    if (!vowels.length) {
+      const chars = Array.from(s.replace(/\s+/g, ''));
+      if (!chars.length) return null;
+      return {
+        line1: '漢字のみの入力（' + chars.length + '文字）は読みが分からないため、響きのタイプ判定はお休みです。' + chars.length + '文字という長さは、呼びやすく覚えやすい文字数です。',
+        line2: '読みが確定できないので相性は控えめに「バランス型」で見ています。ひらがな・カタカナで名前を入れると、母音の響きと相性までチェックできます。',
+        grade: 'ok',
+        gradeText: NAME_GRADE_TEXT.ok
+      };
+    }
+
+    const firstV = vowels[0];
+    const V = VOWEL_TYPE[firstV];
+    const count = [0, 0, 0, 0, 0];
+    vowels.forEach(v => { count[v]++; });
+    let topV = firstV;
+    for (let i = 0; i < 5; i++) if (count[i] > count[topV]) topV = i;
+    const top = VOWEL_TYPE[topV];
+
+    const n = V.elem, d = dayElem;
+    let grade, reason;
+    if (n === d) {
+      grade = 'ok';
+      reason = '「' + V.kana + '」の響き（' + ELEM_KJ[n] + '）は日干の' + ELEM_KJ[d] + 'と同じ性質。ほどよく響き合うバランス型で、自然体でいられる名前です。';
+    } else if ((n + 1) % 5 === d) {
+      grade = 'good';
+      reason = '「' + V.kana + '」の響き（' + ELEM_KJ[n] + '）が日干の' + ELEM_KJ[d] + 'を育てる相生の関係。あなたの持ち味を後押ししてくれる名前です。';
+    } else if ((d + 1) % 5 === n) {
+      grade = 'good';
+      reason = '日干の' + ELEM_KJ[d] + 'が「' + V.kana + '」の響き（' + ELEM_KJ[n] + '）を伸ばす相生の関係。あなたの個性が名前を通じて表れやすい名前です。';
+    } else if ((n + 2) % 5 === d) {
+      grade = 'warn';
+      reason = '「' + V.kana + '」の響き（' + ELEM_KJ[n] + '）が日干の' + ELEM_KJ[d] + 'を押さえる関係（' + ELEM_KJ[n] + '剋' + ELEM_KJ[d] + '）。悪いという意味ではなく、名前の勢いが強いぶん、言葉選びをやわらかくすると調和しやすくなります。';
+    } else {
+      grade = 'warn';
+      reason = '日干の' + ELEM_KJ[d] + 'が「' + V.kana + '」の響き（' + ELEM_KJ[n] + '）を押さえる関係（' + ELEM_KJ[d] + '剋' + ELEM_KJ[n] + '）。名前が少し控えめに出るので、明るい色や言葉で補うとバランスが整います。';
+    }
+
+    const kinds = count.filter(c => c > 0).length;
+    const balance = kinds === 1
+      ? '母音は「' + top.kana + '」にそろっていて、印象がぶれにくい名前です。'
+      : '母音は「' + top.kana + '」が多め。' + top.imp + 'が前面に出ます。';
+    const leadIn = source === 'romaji' ? 'ローマ字の母音から見ると、' : '';
+
+    return {
+      line1: leadIn + '名前の響きタイプは「' + V.name + '」（最初の音「' + V.kana + '」）。' + balance + ' ' + V.advice,
+      line2: reason,
+      grade: grade,
+      gradeText: NAME_GRADE_TEXT[grade]
+    };
+  }
+
+  function renderCTAs(cat) {
+    const recId = CAT_TO_CTA[cat] || 'months';
+    const rec = CTA[recId];
+    const recLink = document.getElementById('rec-cta');
+    recLink.setAttribute('href', rec.href);
+    document.getElementById('rec-tag').textContent = rec.tag;
+    document.getElementById('rec-note').textContent = rec.note;
+    document.getElementById('rec-flag').textContent = cat ? '質問に合わせたおすすめ' : 'おすすめ';
+    const grid = document.getElementById('cta-grid');
+    grid.innerHTML = '';
+    const ids = CTA_GRID_ORDER.filter(id => id !== recId);
+    ids.forEach(function(id, idx) {
+      const c = CTA[id];
+      const a = document.createElement('a');
+      a.className = 'cta-chip' + (ids.length % 2 === 1 && idx === ids.length - 1 ? ' wide' : '');
+      a.setAttribute('href', c.href);
+      a.setAttribute('rel', 'noopener sponsored');
+      a.setAttribute('target', '_blank');
+      const t = document.createElement('span'); t.className = 't'; t.textContent = c.title;
+      const s = document.createElement('span'); s.className = 's'; s.textContent = c.sub;
+      a.appendChild(t); a.appendChild(s);
+      grid.appendChild(a);
+    });
+  }
+
   function run(save) {
-    const y = parseInt(ySel.value, 10);
-    const m = parseInt(mSel.value, 10);
-    const d = parseInt(dSel.value, 10);
-    const dt = new Date(y, m - 1, d);
+    const y0 = parseInt(ySel.value, 10);
+    const m0 = parseInt(mSel.value, 10);
+    const d0 = parseInt(dSel.value, 10);
     const err = document.getElementById('err');
-    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
-      err.classList.add('show');
-      return;
+    let y = y0, m = m0, d = d0;
+
+    if (cal === 'lunar') {
+      const s = lunarToSolar(y0, m0, d0);
+      if (!s) {
+        err.textContent = 'この旧暦の日付はありません。旧暦の月の日付を選び直してください。';
+        err.classList.add('show');
+        return;
+      }
+      y = s.y; m = s.m; d = s.d;
+    } else {
+      const dt = new Date(y0, m0 - 1, d0);
+      if (dt.getFullYear() !== y0 || dt.getMonth() !== m0 - 1 || dt.getDate() !== d0) {
+        err.textContent = '存在しない日付です。日付を選び直してください。';
+        err.classList.add('show');
+        return;
+      }
     }
     err.classList.remove('show');
+    err.textContent = '存在しない日付です。日付を選び直してください。';
 
     if (save) {
       try {
-        localStorage.setItem('jp_fs_y', String(y));
-        localStorage.setItem('jp_fs_m', String(m));
-        localStorage.setItem('jp_fs_d', String(d));
+        localStorage.setItem('jp_fs_name', nameInput.value.trim());
+        localStorage.setItem('jp_fs_gender', gender);
+        localStorage.setItem('jp_fs_cal', cal);
+        localStorage.setItem('jp_fs_hour', hourSel.value);
+        localStorage.setItem('jp_fs_q', qInput.value.trim());
+        localStorage.setItem('jp_fs_y', String(y0));
+        localStorage.setItem('jp_fs_m', String(m0));
+        localStorage.setItem('jp_fs_d', String(d0));
       } catch (e) {}
     }
 
     const diff = calcDayOffset(y, m, d);
     const sIdx = ((diff % 10) + 10) % 10;
     const bIdx = (((diff + 10) % 12) + 12) % 12;
-    const zIdx = (((y - 1900) % 12) + 12) % 12;
+    const zIdx = (((y0 - 1900) % 12) + 12) % 12;
     const z = ZODIACS[zIdx];
     const zYomi = ZODIAC_YOMI[zIdx];
     const stem = STEMS[sIdx];
     const [sm, sw, sl] = Z_SCORES[z];
     const title = STEMS_KJ[sIdx] + BRANCH_KJ[bIdx] + '日（' + STEMS_YOMI[sIdx] + BRANCH_YOMI[bIdx] + '）';
 
+    const name = nameInput.value.trim().replace(/\s+/g, ' ');
+    const q = qInput.value.trim();
+    const hourVal = parseInt(hourSel.value, 10);
+    const hourOn = hourVal >= 0 && hourVal <= 11;
+    const hourStem = hourOn ? ((sIdx % 5) * 2 + hourVal) % 10 : -1;
+    const hourLabel = hourOn ? STEMS_KJ[hourStem] + BRANCH_KJ[hourVal] : '';
+    const hourYomi = hourOn ? STEMS_YOMI[hourStem] + BRANCH_YOMI[hourVal] : '';
+    const ysIdx = (((y0 - 4) % 10) + 10) % 10;
+    const yangYear = ysIdx % 2 === 0;
+    const forward = (yangYear && gender === 'M') || (!yangYear && gender === 'F');
+    const daeunLabel = forward ? '大運 順行' : '大運 逆行';
+    const dayElem = Math.floor(sIdx / 2);
+    const dateTxt = y0 + '年' + m0 + '月' + d0 + '日';
+
+    document.getElementById('r-name-title').textContent = name ? name + 'さんの2027年 新年運勢' : '2027年 新年運勢';
     document.getElementById('r-title').textContent = title;
-    document.getElementById('r-meta').textContent = z + '年（' + zYomi + '）・' + y + '年' + m + '月' + d + '日（西暦）';
+    document.getElementById('r-meta').textContent = z + '年（' + zYomi + '）・' + dateTxt +
+      (cal === 'lunar' ? '（旧暦 → 西暦 ' + y + '年' + m + '月' + d + '日）' : '（西暦）');
     document.getElementById('r-badge').textContent = stem.kw;
     document.getElementById('r-hook').textContent = stem.hook;
     document.getElementById('r-summary').textContent = stem.text;
@@ -996,6 +1439,52 @@
     document.getElementById('r-h1').textContent = stem.h1;
     document.getElementById('r-h2').textContent = stem.h2;
 
+    // 時柱バッジ + 晩年・後半のひとこと
+    const hourBadge = document.getElementById('r-hour-badge');
+    if (hourOn) {
+      hourBadge.hidden = false;
+      hourBadge.textContent = '時柱 ' + hourLabel;
+      document.getElementById('hour-tip-label').textContent = '時柱 ' + hourLabel + '（' + hourYomi + '）・晩年と後半のひとこと';
+      document.getElementById('r-hour-point').textContent = HOUR_POINT[hourVal];
+    } else {
+      hourBadge.hidden = true;
+      document.getElementById('hour-tip-label').textContent = '出生時刻が不明の場合';
+      document.getElementById('r-hour-point').textContent = '※出生時刻を入れると時柱まで含めたより精密な傾向が出ます';
+    }
+
+    // 大運 順行/逆行（年干の陰陽 × 性別）
+    document.getElementById('r-daeun-badge').textContent = daeunLabel;
+    document.getElementById('r-daeun-tip-label').textContent =
+      daeunLabel + '（' + STEMS_KJ[ysIdx] + '年・' + (gender === 'F' ? '女性' : '男性') + '）';
+    document.getElementById('r-daeun-point').textContent = DAEUN_POINT[forward ? 'forward' : 'backward'];
+
+    // 名前の響き診断 + 相性バッジ
+    const na = name ? analyzeName(name, dayElem) : null;
+    const nameCard = document.getElementById('name-card');
+    const nameHint = document.getElementById('name-hint');
+    if (na) {
+      nameCard.hidden = false;
+      nameHint.hidden = true;
+      const g = document.getElementById('name-grade');
+      g.className = 'grade ' + na.grade;
+      g.textContent = na.gradeText;
+      document.getElementById('r-name-1').textContent = na.line1;
+      document.getElementById('r-name-2').textContent = na.line2;
+    } else {
+      nameCard.hidden = true;
+      nameHint.hidden = false;
+      nameHint.textContent = 'お名前を入れると、名前の響きタイプと2027年のワンポイントも見られます。';
+    }
+
+    // 質問キーワード → 1行処方 + おすすめCTA
+    let cat = null;
+    for (const r of Q_RULES) {
+      if (q && r.re.test(q)) { cat = r.cat; focus = r.focus; break; }
+    }
+    if (!cat) focus = chipFocus;
+    chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.focus === focus ? 'true' : 'false'));
+    renderCTAs(cat);
+
     const fKey = FOCUS_LABELS[focus] ? focus : 'work';
     document.getElementById('r-focus-label').textContent = FOCUS_LABELS[fKey];
     document.getElementById('r-focus-text').textContent = stem[fKey];
@@ -1003,7 +1492,20 @@
     document.getElementById('lock-1-title').textContent =
       STEMS_KJ[sIdx] + BRANCH_KJ[bIdx] + '日 2027年の勝負月・出費を抑える月';
 
-    lastResult = { title: title, money: sm, work: sw, love: sl };
+    lastResult = {
+      title: title, money: sm, work: sw, love: sl,
+      name: name, gender: gender, cal: cal,
+      birthText: cal === 'lunar'
+        ? dateTxt + '（旧暦）→ 西暦 ' + y + '年' + m + '月' + d + '日'
+        : dateTxt + '（西暦）',
+      hour: hourOn ? hourVal : -1,
+      hourLabel: hourLabel,
+      daeun: daeunLabel,
+      forward: forward,
+      yearStem: STEMS_KJ[ysIdx],
+      nameGrade: na ? na.gradeText : '',
+      question: q
+    };
 
     document.getElementById('result').classList.add('show');
 
@@ -1014,6 +1516,48 @@
       });
     }
   }
+
+  chips.forEach(ch => {
+    ch.addEventListener('click', () => {
+      chipFocus = ch.dataset.focus;
+      focus = chipFocus;
+      chips.forEach(c => c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'));
+      try { localStorage.setItem('jp_fs_focus', focus); } catch (e) {}
+      if (document.getElementById('result').classList.contains('show')) run(false);
+    });
+  });
+
+  genderChips.forEach(ch => {
+    ch.addEventListener('click', () => {
+      gender = ch.dataset.gender;
+      genderChips.forEach(c => c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'));
+      try { localStorage.setItem('jp_fs_gender', gender); } catch (e) {}
+      if (document.getElementById('result').classList.contains('show')) run(false);
+    });
+  });
+
+  calChips.forEach(ch => {
+    ch.addEventListener('click', () => {
+      cal = ch.dataset.cal;
+      calChips.forEach(c => c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'));
+      try { localStorage.setItem('jp_fs_cal', cal); } catch (e) {}
+      refreshDays();
+      if (document.getElementById('result').classList.contains('show')) run(false);
+    });
+  });
+
+  hourSel.addEventListener('change', () => {
+    try { localStorage.setItem('jp_fs_hour', hourSel.value); } catch (e) {}
+    if (document.getElementById('result').classList.contains('show')) run(false);
+  });
+  nameInput.addEventListener('change', () => {
+    if (document.getElementById('result').classList.contains('show')) run(false);
+  });
+  qInput.addEventListener('change', () => {
+    if (document.getElementById('result').classList.contains('show')) run(false);
+  });
+  ySel.addEventListener('change', refreshDays);
+  mSel.addEventListener('change', refreshDays);
 
   document.getElementById('go').addEventListener('click', () => run(true));
 
@@ -1026,9 +1570,27 @@
 
   function summaryText() {
     if (!lastResult) return '';
-    return '2027年 新年運勢 無料診断\n' +
-      '私の日柱は ' + lastResult.title + '｜金運 ' + lastResult.money + '点・仕事 ' + lastResult.work + '点・ご縁 ' + lastResult.love + '点\n' +
-      '2027年 新年運勢 無料診断 → ' + shareUrl();
+    const r = lastResult;
+    const lead = r.name ? r.name + 'さんの2027年 新年運勢' : '2027年 新年運勢 無料診断';
+    let line2 = (r.name ? '日柱 ' : '私の日柱は ') + r.title;
+    if (r.hourLabel) line2 += '・時柱 ' + r.hourLabel;
+    line2 += '・' + r.daeun + '｜金運 ' + r.money + '点・仕事 ' + r.work + '点・ご縁 ' + r.love + '点';
+    if (r.nameGrade) line2 += '｜名前の響き：' + r.nameGrade;
+    return lead + '\n' + line2 + '\n2027年 新年運勢 無料診断 → ' + shareUrl();
+  }
+
+  function infoText() {
+    if (!lastResult) return '';
+    const r = lastResult;
+    const out = ['【鑑定用プロフィール】'];
+    if (r.name) out.push('お名前: ' + r.name);
+    out.push('性別: ' + (r.gender === 'F' ? '女性' : '男性'));
+    out.push('暦: ' + (r.cal === 'lunar' ? '旧暦' : '西暦'));
+    out.push('生年月日: ' + r.birthText);
+    out.push('出生時刻: ' + (r.hour >= 0 ? HOUR_NAMES[r.hour] + ' ' + HOUR_RANGES[r.hour] + '・時柱 ' + r.hourLabel : '不明'));
+    out.push('大運: ' + (r.forward ? '順行' : '逆行') + '（' + r.yearStem + '年・' + (r.gender === 'F' ? '女性' : '男性') + '）');
+    if (r.question) out.push('質問: ' + r.question);
+    return out.join('\n');
   }
 
   async function copyText(text) {
@@ -1084,23 +1646,60 @@
     }, 2800);
   });
 
+  const infoBtn = document.getElementById('copy-info');
+  const infoLabel = document.getElementById('copy-info-label');
+  const infoNote = document.getElementById('copy-info-note');
+  let infoTimer = null;
+  infoBtn.addEventListener('click', async () => {
+    const ok = await copyText(infoText());
+    infoBtn.classList.toggle('done', ok);
+    infoLabel.textContent = ok ? 'コピーしました' : 'コピーできませんでした。もう一度押してください';
+    infoNote.textContent = ok
+      ? '鑑定ページの質問欄にそのまま貼り付けてください。（自動入力には対応していません）'
+      : 'このブラウザでは自動コピーがブロックされました。内容を長押ししてコピーしてください。';
+    if (ok) showToast('コピーしました');
+    clearTimeout(infoTimer);
+    infoTimer = setTimeout(() => {
+      infoBtn.classList.remove('done');
+      infoLabel.textContent = '私の情報＋質問をコピー';
+      infoNote.textContent = '';
+    }, 2800);
+  });
+
   try {
     const sf = localStorage.getItem('jp_fs_focus');
-    if (sf && FOCUS_LABELS[sf]) {
-      focus = sf;
-      chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.focus === sf ? 'true' : 'false'));
-    }
+    if (sf && FOCUS_LABELS[sf]) { chipFocus = sf; focus = sf; }
+    const sg = localStorage.getItem('jp_fs_gender');
+    if (sg === 'M' || sg === 'F') gender = sg;
+    const sc = localStorage.getItem('jp_fs_cal');
+    if (sc === 'lunar' || sc === 'solar') cal = sc;
+    const sh = localStorage.getItem('jp_fs_hour');
+    if (sh !== null && hourSel.querySelector('option[value="' + sh + '"]')) hourSel.value = sh;
+    const sn = localStorage.getItem('jp_fs_name');
+    if (sn) nameInput.value = sn;
+    const sq = localStorage.getItem('jp_fs_q');
+    if (sq) qInput.value = sq;
+  } catch (e) {}
+  chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.focus === focus ? 'true' : 'false'));
+  genderChips.forEach(c => c.setAttribute('aria-pressed', c.dataset.gender === gender ? 'true' : 'false'));
+  calChips.forEach(c => c.setAttribute('aria-pressed', c.dataset.cal === cal ? 'true' : 'false'));
+  refreshDays();
+  renderCTAs(null);
+
+  try {
     const sy = localStorage.getItem('jp_fs_y');
     const sm = localStorage.getItem('jp_fs_m');
     const sd = localStorage.getItem('jp_fs_d');
     if (sy && sm && sd) {
-      ySel.value = sy; mSel.value = sm; dSel.value = sd;
+      ySel.value = sy; mSel.value = sm;
+      refreshDays();
+      dSel.value = sd;
       run(false);
     } else {
-      ySel.value = '1991'; mSel.value = '5'; dSel.value = '15';
+      ySel.value = '1991'; mSel.value = '5'; refreshDays(); dSel.value = '15';
     }
   } catch (e) {
-    ySel.value = '1991'; mSel.value = '5'; dSel.value = '15';
+    ySel.value = '1991'; mSel.value = '5'; refreshDays(); dSel.value = '15';
   }
 </script>
 </body>
