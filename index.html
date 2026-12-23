@@ -570,6 +570,13 @@
     outline-offset: 0;
   }
   .chips.two { grid-template-columns: repeat(2, 1fr); }
+  .chips.focus-grid .chip {
+    border-radius: 12px;
+    padding: 2px 4px;
+    font-size: 13px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
   .field-hint {
     margin: 6px 0 0;
     font-size: 11.5px;
@@ -729,6 +736,7 @@
     .hero { padding: 20px 16px; }
     .big-type { font-size: 23px; }
     .chip { font-size: 13px; }
+    .chips.focus-grid .chip { font-size: 12px; }
     .cta-chip .t { font-size: 13px; }
   }
 </style>
@@ -813,10 +821,19 @@
 
     <div class="field">
       <label id="focus-label">いま一番気になること</label>
-      <div class="chips" role="group" aria-labelledby="focus-label">
+      <div class="chips focus-grid" role="group" aria-labelledby="focus-label">
+        <button type="button" class="chip" data-focus="months" aria-pressed="false">2027月別</button>
         <button type="button" class="chip" data-focus="work" aria-pressed="true">仕事・転職</button>
         <button type="button" class="chip" data-focus="money" aria-pressed="false">金運・お金</button>
-        <button type="button" class="chip" data-focus="love" aria-pressed="false">恋愛・ご縁</button>
+        <button type="button" class="chip" data-focus="love" aria-pressed="false">恋愛・結婚</button>
+        <button type="button" class="chip" data-focus="compat" aria-pressed="false">恋人相性</button>
+        <button type="button" class="chip" data-focus="reunion" aria-pressed="false">復縁</button>
+        <button type="button" class="chip" data-focus="makemine" aria-pressed="false">あの人攻略</button>
+        <button type="button" class="chip" data-focus="comprehensive" aria-pressed="false">総合鑑定</button>
+        <button type="button" class="chip" data-focus="period" aria-pressed="false">大運・最盛期</button>
+        <button type="button" class="chip" data-focus="sajutotal" aria-pressed="false">一生の総運</button>
+        <button type="button" class="chip" data-focus="tarot" aria-pressed="false">タロット</button>
+        <button type="button" class="chip" data-focus="fengshui" aria-pressed="false">風水・人相</button>
       </div>
     </div>
 
@@ -1287,7 +1304,29 @@
   const FOCUS_LABELS = {
     work: '仕事・転職 1行処方',
     money: '金運・お金 1行処方',
-    love: '恋愛・ご縁 1行処方'
+    love: '恋愛・結婚 1行処方',
+    months: '2027年月別 1行処方',
+    compat: '恋人相性 1行処方',
+    reunion: '復縁 1行処方',
+    makemine: 'あの人攻略 1行処方',
+    comprehensive: '総合鑑定 1行処方',
+    period: '大運・最盛期 1行処方',
+    sajutotal: '一生の総運 1行処方',
+    tarot: 'タロット 1行処方',
+    fengshui: '風水・人相 1行処方'
+  };
+
+  // 日柱タイプ別の3件（work / money / love）以外の、悩み別1行処方
+  const FOCUS_TIPS = {
+    months: { text: '一年をまるごと変えようとせず、2027年に勝負をかける月を二つだけ決めて、大きな決断はそこに集めましょう。残りの月は準備と立て直しに使うとぐっと楽になります。' },
+    compat: { text: '二人の日柱の合・衝を見ると、どこでぶつかりやすいかがすぐ分かります。言い争いが繰り返す一点だけでも知っておくと、同じ言葉で傷つけ合うことが減ります。' },
+    reunion: { text: '先に連絡するタイミングより、相手がなぜ離れたのかを一行で整理してみてください。その答えなしにやり直しても、同じ場所でもう一度切れてしまいます。' },
+    makemine: { text: '連絡の頻度より、会う回数が距離を縮めます。一度に三つ聞くより、一つだけ軽く誘ってみましょう。' },
+    comprehensive: { text: '2027年だけを見るのではなく、生まれ持った命式と大運を重ねてこそ、同じ悩みにも答えが変わります。四柱推命と紫微斗数を合わせて読むと、いまがどの山場かが見えます。' },
+    period: { text: '最盛期は待っていても来るものではなく、いま大運のどの区間にいるかで決まります。大きな決断は、自分の大運の流れを確かめてから動きましょう。' },
+    sajutotal: { text: '生まれた運命を十の章で通して読むと、2027年の一歩が人生のどこに位置するかが見えてきます。' },
+    tarot: { text: 'いまの行き詰まりには、タロットが選択肢の裏にある本音を教えてくれます。悩みを一つだけ決めてからカードを引きましょう。' },
+    fengshui: { text: '眠る場所と部屋の向き、そして顔の印象を一つ整えるだけでも運の流れが変わります。引っ越しや転職の前に、家と顔の運気を確かめてみましょう。' }
   };
 
   const CANONICAL_URL = 'https://wuju031.github.io/saju-2027-jp/';
@@ -1353,11 +1392,18 @@
 
   // 質問キーワード → おすすめ分類
   const Q_RULES = [
+    { cat: 'tarot', focus: 'tarot', re: /タロット|カード占い|カードが/ },
+    { cat: 'fengshui', focus: 'fengshui', re: /風水|人相|家相|部屋の向き|引っ越し/ },
     { cat: 'career', focus: 'work', re: /仕事|転職|昇進|就職|キャリア|面接|年収|退職|職場/ },
     { cat: 'wealth', focus: 'money', re: /お金|金運|投資|財産|副業|収入|貯金|借金|ビジネス|事業|給料|宝くじ/ },
-    { cat: 'reunion', focus: 'love', re: /復縁|元彼|元カノ|元カレ|よりを戻|ヨリを戻|やり直|再会|別れ/ },
-    { cat: 'compat', focus: 'love', re: /相性|結婚|恋人|相手|配偶者|旦那|夫|妻|パートナー|彼氏|彼女|婚活/ },
-    { cat: 'love', focus: 'love', re: /恋愛|出会い|ご縁|片思い|お見合い|告白|デート|好きな人/ }
+    { cat: 'reunion', focus: 'reunion', re: /復縁|元彼|元カノ|元カレ|よりを戻|ヨリを戻|やり直|再会|別れ/ },
+    { cat: 'compat', focus: 'compat', re: /相性|恋人|相手|配偶者|旦那|夫|妻|パートナー|彼氏|彼女|婚活/ },
+    { cat: 'makemine', focus: 'makemine', re: /片思い|告白|好きな人|攻略|アプローチ|脈あり|気持ち|誘い方|付き合う/ },
+    { cat: 'love', focus: 'love', re: /恋愛|結婚|出会い|ご縁|お見合い|デート/ },
+    { cat: 'months', focus: 'months', re: /月別|今月|来月|何月|いつ.*(?:いい|良い|動く|引っ越)/ },
+    { cat: 'comprehensive', focus: 'comprehensive', re: /総合|紫微斗数|宿命|命式.*全体/ },
+    { cat: 'period', focus: 'period', re: /大運|最盛期|転機|人生の流れ|運気の波/ },
+    { cat: 'sajutotal', focus: 'sajutotal', re: /総運|一生|生涯|全10章/ }
   ];
 
   const CTA = {
@@ -1366,10 +1412,16 @@
     career: { tag: '仕事・転職タイミングを詳しく見る', note: '動く月と、待つべき月', title: '仕事・転職タイミング', sub: '動く月と、待つべき月', href: 'https://unsewiki.com/jp/career?ref=PD7PCEDM&utm_content=jp_web_career' },
     love: { tag: '恋愛・結婚時期を詳しく見る', note: '出会いと結婚の年', title: '恋愛・結婚時期', sub: '出会いと結婚の年', href: 'https://unsewiki.com/jp/love-chronicle?ref=PD7PCEDM&utm_content=jp_web_love' },
     compat: { tag: '恋人相性を詳しく見る', note: '二人の命式を重ねて読む', title: '恋人相性鑑定', sub: '二人の命式を重ねて読む', href: 'https://unsewiki.com/jp/love-compatibility?ref=PD7PCEDM&utm_content=jp_web_compat' },
-    reunion: { tag: '復縁鑑定を詳しく見る', note: '戻る可能性と、連絡のベストタイミング', title: '復縁鑑定', sub: '戻る可能性と、連絡のベストタイミング', href: 'https://unsewiki.com/jp/relation-compatibility?ref=PD7PCEDM&utm_content=jp_web_reunion' }
+    reunion: { tag: '復縁鑑定を詳しく見る', note: '戻る可能性と、連絡のベストタイミング', title: '復縁鑑定', sub: '戻る可能性と、連絡のベストタイミング', href: 'https://unsewiki.com/jp/relation-compatibility?ref=PD7PCEDM&utm_content=jp_web_reunion' },
+    makemine: { tag: 'あの人攻略を詳しく見る', note: 'あの人を、自分のものにする方法', title: 'あの人攻略', sub: 'あの人を、自分のものにする方法', href: 'https://unsewiki.com/jp/make-mine?ref=PD7PCEDM&utm_content=jp_web_make_mine' },
+    comprehensive: { tag: '総合鑑定 四柱推命×紫微斗数を見る', note: '最も精密に読み解く', title: '総合鑑定', sub: '四柱推命×紫微斗数', href: 'https://unsewiki.com/jp/comprehensive-analysis?ref=PD7PCEDM&utm_content=jp_web_comprehensive' },
+    period: { tag: '人生の最盛期（大運）を見る', note: '10年ごとの大運を一度に読む', title: '大運・最盛期', sub: '10年ごとの大運を一度に読む', href: 'https://unsewiki.com/jp/period-fortune?ref=PD7PCEDM&utm_content=jp_web_period_fortune' },
+    sajutotal: { tag: '一生の総運を詳しく見る', note: '生まれた運命を全10章で', title: '一生の総運', sub: '生まれた運命を全10章で', href: 'https://unsewiki.com/jp/saju-total?ref=PD7PCEDM&utm_content=jp_web_saju_total' },
+    tarot: { tag: 'タロットを引いてみる', note: 'カードが伝える、あの人の本音', title: 'タロット', sub: 'カードが伝える、あの人の本音', href: 'https://unsewiki.com/jp/tarot?ref=PD7PCEDM&utm_content=jp_web_tarot' },
+    fengshui: { tag: '我が家の風水相性を見る', note: 'この家、私と相性がいい？', title: '風水・人相', sub: 'この家、私と相性がいい？', href: 'https://unsewiki.com/jp/fengshui?ref=PD7PCEDM&utm_content=jp_web_fengshui' }
   };
-  const CTA_GRID_ORDER = ['career', 'wealth', 'love', 'compat', 'reunion', 'months'];
-  const CAT_TO_CTA = { career: 'career', wealth: 'wealth', reunion: 'reunion', compat: 'compat', love: 'love' };
+  const CTA_GRID_ORDER = ['compat', 'reunion', 'makemine', 'career', 'wealth', 'love', 'months', 'comprehensive', 'period', 'sajutotal', 'tarot', 'fengshui'];
+  const CAT_TO_CTA = { work: 'career', money: 'wealth', love: 'love', months: 'months', compat: 'compat', reunion: 'reunion', makemine: 'makemine', comprehensive: 'comprehensive', period: 'period', sajutotal: 'sajutotal', tarot: 'tarot', fengshui: 'fengshui', career: 'career', wealth: 'wealth' };
 
   const nameInput = document.getElementById('name');
   const qInput = document.getElementById('q');
@@ -1379,6 +1431,7 @@
   const chips = document.querySelectorAll('.chip[data-focus]');
   let focus = 'work';
   let chipFocus = 'work';
+  let chipPicked = false;
   let gender = 'F';
   let cal = 'solar';
   let lastResult = null;
@@ -1507,14 +1560,14 @@
     };
   }
 
-  function renderCTAs(cat) {
+  function renderCTAs(cat, flagText) {
     const recId = CAT_TO_CTA[cat] || 'months';
     const rec = CTA[recId];
     const recLink = document.getElementById('rec-cta');
     recLink.setAttribute('href', rec.href);
     document.getElementById('rec-tag').textContent = rec.tag;
     document.getElementById('rec-note').textContent = rec.note;
-    document.getElementById('rec-flag').textContent = cat ? '質問に合わせたおすすめ' : 'おすすめ';
+    document.getElementById('rec-flag').textContent = flagText || (cat ? '質問に合わせたおすすめ' : 'おすすめ');
     const grid = document.getElementById('cta-grid');
     grid.innerHTML = '';
     const ids = CTA_GRID_ORDER.filter(id => id !== recId);
@@ -1656,18 +1709,22 @@
       nameHint.textContent = 'お名前を入れると、名前の響きタイプと2027年のワンポイントも見られます。';
     }
 
-    // 質問キーワード → 1行処方 + おすすめCTA
+    // 質問キーワード → 1行処方 + おすすめCTA（気になることチップを押したらチップ優先）
     let cat = null;
-    for (const r of Q_RULES) {
-      if (q && r.re.test(q)) { cat = r.cat; focus = r.focus; break; }
+    let qMatched = false;
+    if (!chipPicked) {
+      for (const r of Q_RULES) {
+        if (q && r.re.test(q)) { cat = r.cat; focus = r.focus; qMatched = true; break; }
+      }
     }
-    if (!cat) focus = chipFocus;
+    if (!cat) { focus = chipFocus; cat = chipFocus; }
     chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.focus === focus ? 'true' : 'false'));
-    renderCTAs(cat);
+    renderCTAs(cat, qMatched ? '質問に合わせたおすすめ' : '気になることからおすすめ');
 
-    const fKey = FOCUS_LABELS[focus] ? focus : 'work';
-    document.getElementById('r-focus-label').textContent = FOCUS_LABELS[fKey];
-    document.getElementById('r-focus-text').textContent = stem[fKey];
+    const ft = FOCUS_TIPS[focus];
+    const fKey = ft ? focus : (focus === 'work' || focus === 'money' || focus === 'love' ? focus : 'work');
+    document.getElementById('r-focus-label').textContent = ft ? FOCUS_LABELS[focus] : FOCUS_LABELS[fKey];
+    document.getElementById('r-focus-text').textContent = ft ? ft.text : stem[fKey];
 
     document.getElementById('lock-1-title').textContent =
       STEMS_KJ[sIdx] + BRANCH_KJ[bIdx] + '日 2027年の勝負月・出費を抑える月';
@@ -1701,6 +1758,7 @@
     ch.addEventListener('click', () => {
       chipFocus = ch.dataset.focus;
       focus = chipFocus;
+      chipPicked = true;
       chips.forEach(c => c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'));
       try { localStorage.setItem('jp_fs_focus', focus); } catch (e) {}
       if (document.getElementById('result').classList.contains('show')) run(false);
@@ -1743,7 +1801,7 @@
     liveTimer = setTimeout(() => run(false), 350);
   }
   nameInput.addEventListener('input', liveRun);
-  qInput.addEventListener('input', liveRun);
+  qInput.addEventListener('input', () => { chipPicked = false; liveRun(); });
   ySel.addEventListener('change', refreshDays);
   mSel.addEventListener('change', refreshDays);
 
