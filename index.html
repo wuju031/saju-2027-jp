@@ -244,19 +244,19 @@
   .chip:active { transform: scale(.97); }
   .btn-main {
     appearance: none;
-    border: 0;
+    border: 1px solid var(--line);
     width: 100%;
-    min-height: 52px;
-    border-radius: 14px;
-    background: var(--key);
-    color: var(--on-key);
-    font-size: 16px;
-    font-weight: 700;
+    min-height: 40px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
     transition: transform 120ms ease-out;
-    box-shadow: 0 12px 24px -16px rgba(42, 22, 82, .8);
+    box-shadow: none;
   }
-  .btn-main:active { transform: scale(.98); }
+  .btn-main:active { transform: scale(.99); }
   .result { display: none; flex-direction: column; gap: 14px; }
   .result.show { display: flex; }
   .result > * { scroll-margin-top: 12px; }
@@ -379,22 +379,23 @@
   .btn-copy {
     appearance: none;
     width: 100%;
-    min-height: 48px;
-    border-radius: 14px;
-    border: 1px solid var(--gold-soft);
-    background: var(--fill);
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 700;
+    min-height: 38px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--quiet);
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 0 14px;
+    gap: 6px;
+    padding: 0 12px;
     transition: transform 120ms ease-out, border-color 160ms, color 160ms;
   }
-  .btn-copy:active { transform: scale(.98); }
+  .btn-copy svg { width: 15px; height: 15px; opacity: .75; }
+  .btn-copy:active { transform: scale(.99); }
   .btn-copy.done {
     color: var(--green);
     border-color: var(--green);
@@ -469,25 +470,111 @@
   }
   .cta:active { transform: scale(.98); }
   .cta-main {
+    position: relative;
     flex-direction: column;
-    gap: 3px;
-    min-height: 68px;
-    padding: 12px 14px;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    min-height: 76px;
+    padding: 18px 84px 18px 20px;
+    border: 1.5px solid #FFF0A8;
+    border-radius: 18px;
     background:
-      radial-gradient(120% 140% at 100% 0%, rgba(240, 212, 142, .26) 0%, rgba(240, 212, 142, 0) 55%),
-      var(--key);
-    box-shadow: 0 14px 26px -16px rgba(42, 22, 82, .85), inset 0 0 0 1px var(--gold-soft);
+      linear-gradient(180deg, rgba(255, 255, 255, .46) 0%, rgba(255, 255, 255, .10) 36%, rgba(255, 255, 255, 0) 54%),
+      linear-gradient(180deg, #FFE88A 0%, #F7BC2A 48%, #D98E04 100%);
+    color: #1E1200;
+    text-align: left;
+    overflow: hidden;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, .8),
+      inset 0 -3px 0 rgba(143, 88, 0, .5),
+      0 5px 0 #8F5800,
+      0 12px 26px rgba(245, 184, 42, .46);
+    transition: transform 130ms ease-out, box-shadow 130ms ease-out, filter 130ms ease-out;
+  }
+  .cta-main::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    bottom: -30%;
+    left: 0;
+    width: 34%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .6) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: translateX(-180%) skewX(-18deg);
+    animation: goldSheen 4.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .cta-main::after {
+    content: "→";
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #1E1200;
+    color: #FFE27A;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow: inset 0 1px 0 rgba(255, 226, 122, .4), 0 2px 6px rgba(60, 30, 0, .45);
   }
   .cta-main .cta-tag {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.35;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+    color: #1E1200;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .55);
   }
   .cta-main .cta-note {
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.4;
-    opacity: .84;
+    color: #4A2D00;
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    .cta-main:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, .85),
+        inset 0 -3px 0 rgba(143, 88, 0, .5),
+        0 6px 0 #8F5800,
+        0 16px 30px rgba(245, 184, 42, .55);
+    }
+  }
+  .cta-main:active {
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, .7),
+      inset 0 -2px 0 rgba(143, 88, 0, .5),
+      0 1px 0 #8F5800,
+      0 4px 10px rgba(245, 184, 42, .3);
+  }
+  @media (prefers-color-scheme: dark) {
+    .cta-main {
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, .8),
+        inset 0 -3px 0 rgba(143, 88, 0, .5),
+        0 5px 0 #8F5800,
+        0 12px 30px rgba(245, 184, 42, .5),
+        0 0 0 4px rgba(255, 226, 122, .16);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta-main::before { animation: none; display: none; }
+    .cta-main { transition: none; }
+  }
+  @media (max-width: 380px) {
+    .cta-main { min-height: 72px; padding: 16px 72px 16px 16px; border-radius: 16px; }
+    .cta-main::after { width: 38px; height: 38px; margin-top: -19px; right: 14px; font-size: 20px; }
+    .cta-main .cta-tag { font-size: 18px; }
   }
   .cta-grid {
     display: grid;
@@ -629,6 +716,245 @@
     box-shadow: none;
   }
   .pill[hidden] { display: none; }
+  .topic-deep {
+    border-radius: 16px;
+    padding: 15px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background:
+      radial-gradient(120% 130% at 100% 0%, rgba(233, 200, 119, .22) 0%, rgba(233, 200, 119, 0) 58%),
+      var(--fill);
+    box-shadow: inset 0 0 0 1.5px var(--gold-soft);
+  }
+  .topic-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .topic-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: var(--gold);
+  }
+  .topic-chip {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--key);
+    color: var(--on-key);
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .topic-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .topic-body {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  .topic-warn {
+    margin: 0;
+    border-radius: 11px;
+    padding: 9px 11px;
+    background: rgba(217, 56, 58, .10);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  @media (prefers-color-scheme: dark) {
+    .topic-warn { background: rgba(255, 107, 110, .14); }
+  }
+  .topic-warn strong {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 2px;
+  }
+  .topic-warn span { display: block; }
+  .topic-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .topic-point {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 11px 10px;
+    border-radius: 11px;
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .topic-point-k {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    line-height: 1.4;
+    color: #8A6116;
+  }
+  @media (prefers-color-scheme: dark) {
+    .topic-point-k { color: var(--gold); }
+  }
+  .topic-point-k::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 auto;
+  }
+  .topic-point-v {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .topic-teaser {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+  .topic-ctas { display: flex; flex-direction: column; margin-top: 2px; }
+  .topic-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 74px;
+    padding: 18px 20px;
+    border-radius: 17px;
+    border: 1.5px solid #FFF0A8;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .46) 0%, rgba(255, 255, 255, .10) 36%, rgba(255, 255, 255, 0) 54%),
+      linear-gradient(180deg, #FFE88A 0%, #F7BC2A 48%, #D98E04 100%);
+    color: #1E1200;
+    text-decoration: none;
+    overflow: hidden;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, .8),
+      inset 0 -3px 0 rgba(143, 88, 0, .5),
+      0 5px 0 #8F5800,
+      0 12px 26px rgba(245, 184, 42, .46);
+    transition: transform 130ms ease-out, box-shadow 130ms ease-out, filter 130ms ease-out;
+  }
+  .topic-cta::after {
+    content: "";
+    position: absolute;
+    top: -30%;
+    bottom: -30%;
+    left: 0;
+    width: 34%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .6) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: translateX(-180%) skewX(-18deg);
+    animation: goldSheen 4.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes goldSheen {
+    0% { transform: translateX(-180%) skewX(-18deg); }
+    52%, 100% { transform: translateX(420%) skewX(-18deg); }
+  }
+  .topic-cta-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .topic-cta-sub {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    line-height: 1.3;
+    color: #4A2D00;
+  }
+  .topic-cta-main {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+    color: #1E1200;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .55);
+    white-space: nowrap;
+  }
+  .topic-cta-go {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #1E1200;
+    color: #FFE27A;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow: inset 0 1px 0 rgba(255, 226, 122, .4), 0 2px 6px rgba(60, 30, 0, .45);
+    transition: transform 130ms ease-out;
+  }
+  .topic-cta:focus-visible { outline: 3px solid #1E1200; outline-offset: 3px; }
+  @media (hover: hover) {
+    .topic-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, .85),
+        inset 0 -3px 0 rgba(143, 88, 0, .5),
+        0 6px 0 #8F5800,
+        0 16px 30px rgba(245, 184, 42, .55);
+    }
+    .topic-cta:hover .topic-cta-go { transform: translateX(3px); }
+  }
+  .topic-cta:active {
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, .7),
+      inset 0 -2px 0 rgba(143, 88, 0, .5),
+      0 1px 0 #8F5800,
+      0 4px 10px rgba(245, 184, 42, .3);
+  }
+  .topic-cta[hidden] { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .topic-cta {
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, .8),
+        inset 0 -3px 0 rgba(143, 88, 0, .5),
+        0 5px 0 #8F5800,
+        0 12px 30px rgba(245, 184, 42, .5),
+        0 0 0 4px rgba(255, 226, 122, .16);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .topic-cta::after { animation: none; display: none; }
+    .topic-cta, .topic-cta-go { transition: none; }
+  }
+  @media (max-width: 380px) {
+    .topic-cta { min-height: 72px; padding: 16px 16px; gap: 8px; border-radius: 16px; }
+    .topic-cta-sub { font-size: 11.5px; }
+    .topic-cta-main { font-size: 18px; }
+    .topic-cta-go { width: 36px; height: 36px; font-size: 18px; }
+  }
   .name-head {
     display: flex;
     align-items: center;
@@ -669,10 +995,15 @@
   }
   .tip span { display: block; }
   .rec-flag {
+    display: inline-block;
     font-size: 12px;
-    font-weight: 700;
-    color: var(--gold);
-    margin: 0 0 6px 2px;
+    font-weight: 800;
+    color: #3B2200;
+    background: linear-gradient(180deg, #FFE88A 0%, #F7BC2A 100%);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin: 0 0 8px 0;
+    box-shadow: 0 2px 0 #B47600;
   }
   .rec-help {
     margin: 0;
@@ -682,8 +1013,8 @@
   }
   .cta-main .cta-tag { white-space: normal; }
   .info-copy {
-    min-height: 44px;
-    font-size: 14px;
+    min-height: 38px;
+    font-size: 13px;
   }
   .mini-label {
     margin: 0;
@@ -868,6 +1199,68 @@
         <span class="pill key" id="r-hour-badge">時柱 丙午</span>
         <span class="pill" id="r-daeun-badge">大運 順行</span>
       </div>
+
+      <section class="topic-deep" id="topic-deep" aria-label="選んだテーマ別の詳しい読み">
+        <div class="topic-head">
+          <span class="topic-tag">テーマ別の詳しい読み</span>
+          <span class="topic-chip" id="topic-deep-chip"></span>
+        </div>
+        <h3 class="topic-title" id="topic-deep-title"></h3>
+        <p class="topic-body" id="topic-deep-body"></p>
+        <ul class="topic-points" id="topic-deep-points" aria-label="押さえておきたい3つのポイント"></ul>
+        <p class="topic-warn"><strong>今すぐ気をつけたいポイント</strong><span id="topic-deep-warn"></span></p>
+        <p class="topic-teaser" id="topic-deep-teaser"></p>
+        <div class="topic-ctas">
+          <a class="topic-cta" data-topic-cta="months" href="https://unsewiki.com/jp/analysis-months?ref=PD7PCEDM&amp;utm_content=jp_web_months" rel="noopener sponsored" target="_blank" hidden>
+            <span class="topic-cta-copy"><span class="topic-cta-sub">2027年 攻め月・守り月</span><span class="topic-cta-main">勝負月を先読み</span></span>
+            <span class="topic-cta-go" aria-hidden="true">→</span>
+          </a>
+          <a class="topic-cta" data-topic-cta="work" href="https://unsewiki.com/jp/career?ref=PD7PCEDM&amp;utm_content=jp_web_career" rel="noopener sponsored" target="_blank" hidden>
+            <span class="topic-cta-copy"><span class="topic-cta-sub">退職・転職の前に必ず</span><span class="topic-cta-main">転職の勝ち月を見る</span></span>
+            <span class="topic-cta-go" aria-hidden="true">→</span>
+          </a>
+          <a class="topic-cta" data-topic-cta="money" href="https://unsewiki.com/jp/wealth?ref=PD7PCEDM&amp;utm_content=jp_web_wealth" rel="noopener sponsored" target="_blank" hidden>
+            <span class="topic-cta-copy"><span class="topic-cta-sub">逃すと痛いお金の時期</span><span class="topic-cta-main">金が入る月を見る</span></span>
+            <span class="topic-cta-go" aria-hidden="true">→</span>
+          </a>
+          <a class="topic-cta" data-topic-cta="love" href="https://unsewiki.com/jp/love-chronicle?ref=PD7PCEDM&amp;utm_content=jp_web_love" rel="noopener sponsored" target="_blank" hidden>
+            <span class="topic-cta-copy"><span class="topic-cta-sub">出会いと結婚の月別版</span><span class="topic-cta-main">出会う月を先読み</span></span>
+            <span class="topic-cta-go" aria-hidden="true">→</span>
+          </a>
+          <a class="topic-cta" data-topic-cta="compat" href="https://unsewiki.com/jp/love-compatibility?ref=PD7PCEDM&amp;utm_content=jp_web_compat" rel="noopener sponsored" target="_blank" hidden>
+            <span class="topic-cta-copy"><span class="topic-cta-sub">別れ話が出る前に</span><span class="topic-cta-main">別れる前に確かめる</span></span>
+            <span class="topic-cta-go" aria-hidden="true">→</span>
+          </a>
+          <a class="topic-cta" data-topic-cta="reunion" href="https://unsewiki.com/jp/relation-compatibility?ref=PD7PCEDM&amp;utm_content=jp_web_reunion" rel="noopener sponsored" target="_blank" hidden>
+            <span class="topic-cta-copy"><span class="topic-cta-sub">押す前に知る可能性</span><span class="topic-cta-main">復縁の月を見極める</span></span>
+            <span class="topic-cta-go" aria-hidden="true">→</span>
+          </a>
+          <a class="topic-cta" data-topic-cta="makemine" href="https://unsewiki.com/jp/make-mine?ref=PD7PCEDM&amp;utm_content=jp_web_make_mine" rel="noopener sponsored" target="_blank" hidden>
+            <span class="topic-cta-copy"><span class="topic-cta-sub">告白の前に知る時期</span><span class="topic-cta-main">脈ありの月を見抜く</span></span>
+            <span class="topic-cta-go" aria-hidden="true">→</span>
+          </a>
+          <a class="topic-cta" data-topic-cta="comprehensive" href="https://unsewiki.com/jp/comprehensive-analysis?ref=PD7PCEDM&amp;utm_content=jp_web_comprehensive" rel="noopener sponsored" target="_blank" hidden>
+            <span class="topic-cta-copy"><span class="topic-cta-sub">四柱推命×紫微斗数</span><span class="topic-cta-main">一生の運を全部見る</span></span>
+            <span class="topic-cta-go" aria-hidden="true">→</span>
+          </a>
+          <a class="topic-cta" data-topic-cta="period" href="https://unsewiki.com/jp/period-fortune?ref=PD7PCEDM&amp;utm_content=jp_web_period_fortune" rel="noopener sponsored" target="_blank" hidden>
+            <span class="topic-cta-copy"><span class="topic-cta-sub">大運10年の最盛期マップ</span><span class="topic-cta-main">最盛期の年を先読み</span></span>
+            <span class="topic-cta-go" aria-hidden="true">→</span>
+          </a>
+          <a class="topic-cta" data-topic-cta="sajutotal" href="https://unsewiki.com/jp/saju-total?ref=PD7PCEDM&amp;utm_content=jp_web_saju_total" rel="noopener sponsored" target="_blank" hidden>
+            <span class="topic-cta-copy"><span class="topic-cta-sub">生まれた運命、全10章</span><span class="topic-cta-main">一生を10章で読む</span></span>
+            <span class="topic-cta-go" aria-hidden="true">→</span>
+          </a>
+          <a class="topic-cta" data-topic-cta="tarot" href="https://unsewiki.com/jp/tarot?ref=PD7PCEDM&amp;utm_content=jp_web_tarot" rel="noopener sponsored" target="_blank" hidden>
+            <span class="topic-cta-copy"><span class="topic-cta-sub">決めきれない悩みに</span><span class="topic-cta-main">決める前に3枚引く</span></span>
+            <span class="topic-cta-go" aria-hidden="true">→</span>
+          </a>
+          <a class="topic-cta" data-topic-cta="fengshui" href="https://unsewiki.com/jp/fengshui?ref=PD7PCEDM&amp;utm_content=jp_web_fengshui" rel="noopener sponsored" target="_blank" hidden>
+            <span class="topic-cta-copy"><span class="topic-cta-sub">引っ越し前に見る家と顔</span><span class="topic-cta-main">我が家の運を先に診る</span></span>
+            <span class="topic-cta-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
 
       <p class="one-liner" id="r-hook"></p>
       <p class="para" id="r-summary"></p>
@@ -1340,6 +1733,1272 @@
     fengshui: { text: '眠る場所と部屋の向き、そして顔の印象を一つ整えるだけでも運の流れが変わります。引っ越しや転職の前に、家と顔の運気を確かめてみましょう。' }
   };
 
+  // テーマ別の詳しい読みカード(#topic-deep) — 12テーマ × 日干10種(甲〜癸)の専用データ
+  const TOPIC_DEEP = {
+  "months": {
+    "chip": "2027月別",
+    "title": "2027丁未年、あなたの日柱が動く月と気をつける月",
+    "labels": [
+      "力を入れる時期",
+      "注意したい流れ",
+      "運が開く習慣"
+    ],
+    "teaser": "あなたの{stem}の2027年12か月の実際の流れは、下の詳しいレポートで続きます。",
+    "items": [
+      {
+        "b": "甲の日柱は、一度方向を決めると突き進む代わりに、広げたものを収める力にこまめに手を入れる必要があります。2027年は春に舞い込む提案を見極め、秋に結果として受け取る流れ。選ぶ月と収める月をカレンダーで分けておくとぐっと楽になります。",
+        "p": [
+          "2〜4月。自分の名で責任を取れる提案だけを選びましょう。",
+          "5〜6月の出費と8月の消耗。広げた仕事が一気に寄ってきます。",
+          "月の初めに大きな決断を一つだけ決め、残りは実行と後始末に使います。"
+        ],
+        "w": "2〜3月の提案を全部引き受けると、8月に財布と体力が同時に空きます。"
+      },
+      {
+        "b": "乙の日柱は、人と人をつないでチャンスを形にするタイプ。ひとりの力で開く月より、誰かが橋をかけてくれる月に成果が積み上がります。2027年は春に紹介や協業の場を意識して拾い、晩夏に対人費用を締めておくと一年が軽くなります。",
+        "p": [
+          "3〜5月。普段なら行かない集まりこそ顔を出してみましょう。",
+          "8〜9月。頼まれて結んだ約束と、付き合いの維持費が財布を削ります。",
+          "11〜12月を片付け専用に空けておくと、一年が気持ちよく締まります。"
+        ],
+        "w": "断れずに引き受けた頼み事は、6月までに一度切りましょう。そのままだと晩夏に体が先に参ります。"
+      },
+      {
+        "b": "丙の日柱は、存在感が増す月にチャンスを連れてくる代わりに、熱が上がると財布と口が一緒に先走ります。2027年は4〜6月に大事な打ち合わせや提案をまとめて置き、8〜9月は失言と衝動買いを一拍遅らせるだけで一年が落ち着きます。",
+        "p": [
+          "4〜6月。プレゼンや面談、新しい提案はこの三か月に集めましょう。",
+          "8〜9月の噂とカード決済。気分がいい日の使い方が請求書で返ってきます。",
+          "大きな出費はその晩カートに入れるだけにして、翌日に決めましょう。"
+        ],
+        "w": "9月の請求書に驚かないよう、8月はカードの上限を自分で半分に下げておきましょう。"
+      },
+      {
+        "b": "丁の日柱は、短く始めても一つの分野を深く掘ったときに結果が形になるタイプ。2027年は春に始めた学びや仕事が秋に実りとして上がってくる、長い目で見る年です。途中で焦りが出る7〜8月さえ乗り切れば、自分の取り分がついてきます。",
+        "p": [
+          "2〜4月。学びや仕事、テストはこの時期に始めると秋に実ります。",
+          "7〜8月は頭の中の悩みばかりが積もるので、小さくても手を動かしましょう。",
+          "9〜10月に結果を見せられるよう、毎週一行だけ進捗を残しましょう。"
+        ],
+        "w": "完璧に準備できてから始めるという言葉が、4月のいいタイミングをそのまま見過ごします。"
+      },
+      {
+        "b": "戊の日柱は、大きな枠を任されて耐える力が強い反面、先延ばしにしたことが積もるとある日まとめて重さになって返ってきます。2027年は春に契約・精算・住まいのことを片付け、10〜11月に押し寄せる頼み事と責任には先に線を引いておくのが肝心です。",
+        "p": [
+          "3〜5月。契約や精算、住まいのことなど長く先送りした用事を終えるのにいい時期です。",
+          "10〜11月。周りからの頼み事と責任が一度に寄ってきます。",
+          "月に一つ片付けることを決めてカレンダーに書き込むと、耐える力の消耗が減ります。"
+        ],
+        "w": "情にほだされて背負った責任は、11月に体とお金で請求されます。その前に範囲を言葉で決めておきましょう。"
+      },
+      {
+        "b": "己の日柱は、大きく広げるより漏れるところを塞いだときに家計が育つタイプ。2027年は支出の仕組みを見直す前半と、収入が目に見える後半がはっきり分かれます。1〜3月に固定費を整え、春から小さな収入の仕組みを一つ足すと、年末にゆとりが生まれます。",
+        "p": [
+          "1〜3月。固定費やサブスク、衝動買いを洗い直すのに最もいい時期です。",
+          "6〜7月。小さな利益に満足して、大きな機会を通り過ぎやすい月です。",
+          "春から給料日の翌日に少額を自動振替にして、先に取り分けておきましょう。"
+        ],
+        "w": "小さな利益を一つ取ろうとして5〜6月の提案を断ると、年末に後悔が残ります。"
+      },
+      {
+        "b": "庚の日柱は、世の中が変わる兆しを体で先に感じるタイプ。2027年はルールや環境が新しく整う年です。4〜6月に新しい条件をはっきり伝えておき、書類や契約のトラブルがくっつきやすい8〜9月さえ気をつければ、年末にはもっと固い立場に上がれます。",
+        "p": [
+          "4〜6月。ルールや条件が新しくなるとき、こちらの要望をはっきり伝えましょう。",
+          "8〜9月。書類や契約、トラブルが起きやすいので、サインの前にもう一度読み返します。",
+          "大きな決断は、怒りが収まった翌朝にもう一度確かめる習慣を。"
+        ],
+        "w": "腹が立った場で即座に出した結論は、9月に書類のように返ってきます。その日は結論を延ばしましょう。"
+      },
+      {
+        "b": "辛の日柱は、実力と成果物がそのまま評判になるタイプ。2027年は準備したものを表に出す春と、その価値が値札になる秋がつながっています。6〜8月は神経がとがって関係が切れやすいので、その間だけは大きな決断を一拍お休みさせるといいでしょう。",
+        "p": [
+          "3〜5月。ポートフォリオや成果物を整えて見せるのに最良の時期です。",
+          "6〜8月。神経がとがって、関係が途切れやすい月です。",
+          "9〜10月に評価が追いつくよう、春に作った成果物を先に見せておきましょう。"
+        ],
+        "w": "神経がとがった日の一刀両断が、10月のいいご縁を切ってしまうことがあります。"
+      },
+      {
+        "b": "壬の日柱は、アイデアが多くて同時にいくつもの扉を開けたくなるタイプ。2027年はその中から実際に現金が回る扉を見極めるのが勝負です。2〜5月に広げたことを一つに絞ると9〜11月に成果が大きくなり、7〜8月に新しく来る提案は揺さぶりとして通り過ぎていきます。",
+        "p": [
+          "2〜5月。広げた仕事のうち、実際にお金になるもの一つだけを残しましょう。",
+          "7〜8月。新しい提案に目を奪われても、もう選んだものを先に終わらせます。",
+          "新しいアイデアはメモだけに留め、いまの仕事の締め切りを先に守りましょう。"
+        ],
+        "w": "同時に三つを広げると8月にどれも中途半端になります。二つは今日たたんでおきましょう。"
+      },
+      {
+        "b": "癸の日柱は、人より先に手がかりを読み、小さな芽を大きくつなげるタイプ。2027年は記録がそのまま財産になる年です。3〜5月の会話や取引を残しておき、10〜11月に残す関係と手放す関係を見切ると、来年がぐっと楽になります。",
+        "p": [
+          "3〜5月。会話や取引、約束はメモでもいいので必ず記録に残しましょう。",
+          "10〜11月。関係を見切る月なので、長く未練を引く間柄が整理されます。",
+          "考えが溜まったら、一つでも今日の行動に移す習慣をつけましょう。"
+        ],
+        "w": "胸の内にしまい込んで7月に一気に疲れないよう、つらい話はその週のうちに出しましょう。"
+      }
+    ]
+  },
+  "work": {
+    "chip": "仕事・転職",
+    "title": "日柱で見る2027年 転職・昇進、動くか残るか",
+    "labels": [
+      "強みが活きる立場",
+      "転職・異動の判断基準",
+      "年収を上げる方法"
+    ],
+    "teaser": "あなたの{stem}、実際に動く月と年収交渉のタイミングは下の詳しいレポートで続きます。",
+    "items": [
+      {
+        "b": "甲の日柱は、任されたことをこなすより、場を開いて責任を引き受ける立ち位置で力が出ます。2027年に動くなら、報酬と裁量が一緒に大きくなる会社か、自分の名で結果を出せる場所であってこそです。",
+        "p": [
+          "新しい事業や組織を立ち上げる役割、危機の収拾を任される立場が向いています。",
+          "報酬と権限が一緒に上がるなら動き、責任だけなら条件を書面に残しましょう。",
+          "任された仕事の規模と成果は数字で残しておきましょう。面接ではその表が年収になります。"
+        ],
+        "w": "「後でちゃんと払う」の一言だけで移らないこと。条件は書面で受け取ってこそ損しません。"
+      },
+      {
+        "b": "乙の日柱は、正面突破より人とタイミングに乗るほうが強いタイプ。大きな転職より社内異動や部署転換、協業の提案で実利が出やすいです。2027年は紹介と推薦を周りに流しておくのが、いちばん早い応募書類になります。",
+        "p": [
+          "今の組織の中で職種を変える、他チームとの協業を率いる立場が強みです。",
+          "紹介や推薦で入った席なら、履歴書より先に会って話してみましょう。",
+          "やりたくない仕事をうまく処理した経験より、人をつないで成果を出した経験をまとめましょう。"
+        ],
+        "w": "断れずに抱えた業務が昇進の邪魔をします。「自分の分はここまで」と口に出して決めましょう。"
+      },
+      {
+        "b": "丙の日柱は、存在感がそのまま競争力になるタイプ。面接やプレゼンなど、人の前に立つ場で有利です。2027年は肩書きと舞台が大きくなる提案が来やすいので、本物の機会ほど実際の権限と報酬を確かめてから動きましょう。",
+        "p": [
+          "営業やプレゼン、対外交渉など人の前に立つ立ち位置が強みです。",
+          "肩書きより、実際に決定権が渡されるかを先に確かめましょう。",
+          "成果を出すたびに、売上や件数のように外から確かめられる数字で残しましょう。"
+        ],
+        "w": "雰囲気がいいからと年収の条件を確かめずに承諾しないこと。最初の月の高揚のあと、通帳は冷静です。"
+      },
+      {
+        "b": "丁の日柱は、いくつも手を広げるより、一つの分野を深く掘って専門性で認められるタイプ。2027年は今の場所で専門家としての名を積むか、自分の専門が本当に必要な場所へ移るときに評価がはっきり上がります。",
+        "p": [
+          "専門職や研究、設計、企画のように一つの井戸を深く掘る立ち位置が合います。",
+          "移る前に、その会社で自分の専門がどれだけ必要とされているかを確かめましょう。",
+          "自分で解いた課題と結果を事例集のようにまとめ、面接の場で出せるようにしましょう。"
+        ],
+        "w": "完璧に準備できてから動くという言葉は、機会を逃す言い訳になりがちです。"
+      },
+      {
+        "b": "戊の日柱は、信頼で大きな仕事を任され長く耐えるタイプ。急な転職より、準備したうえでの移動が似合います。2027年は残る側に重きを置きつつ、責任ばかり積んで報酬が据え置きなら、下期に条件を再交渉してみましょう。",
+        "p": [
+          "組織の中心を担う管理・運営の立場、仕事が大きくなると呼ばれる立場が合います。",
+          "新しい場所を選ぶ前に、今の場所で条件を出し直してから決めましょう。",
+          "黙って耐えた期間と、その間に組織がどれだけ安定したかを記録しておきましょう。"
+        ],
+        "w": "責任ばかり負って報酬は人が持っていくままにすると、耐えた年月だけが残ります。"
+      },
+      {
+        "b": "己の日柱は、実務の勘と管理力が強みで、評価が言葉ではなく数字で示されるタイプ。2027年は自分が削ったコストと上げた売上を一行でまとめておけば、転職でも交渉でも主導権がこちらに来ます。",
+        "p": [
+          "経理や運営、総務、店舗管理のように数字で結果が見える立場が強いです。",
+          "安定が保証されるなら残るか、成長の余地があるなら移るか、基準を決めましょう。",
+          "削った費用と短縮した時間を数字で残しましょう。それが交渉のカードになります。"
+        ],
+        "w": "安定だけを取っていては、成長できる新しい席を見逃しがちです。条件表に成長の項目も一行入れましょう。"
+      },
+      {
+        "b": "庚の日柱は、善し悪しがはっきりして決断が早いので、条件の合わない場所では早く見切るのが強みです。2027年は感情ではなく基準で次の場所を選び、その基準を書類のように落ち着いて書き出しておきましょう。",
+        "p": [
+          "問題を整理して決断を下す立場、新規事業を切り開く立場が強いです。",
+          "条件が合わないなら手放しは早いほどいいですが、次の場所は先に押さえてから移りましょう。",
+          "実務で証明した結果と短縮した期間を数字でまとめておきましょう。"
+        ],
+        "w": "腹が立ってすぐ辞表を出さないこと。次の場所を押さえるまでは決断を延ばすほうが得です。"
+      },
+      {
+        "b": "辛の日柱は、完成度と基準が高く、自分を分かってくれる場所で権限が大きくなるタイプ。2027年は成果物をきれいに整えて見せるときに転職や昇進の機会がついてくるので、言葉より見せる資料を先に用意しましょう。",
+        "p": [
+          "デザインや品質、監理、企画のように完成度がそのまま評価になる立場が強いです。",
+          "自分を分かってくれる場所なら、条件が少し低くても権限が大きいほうを選びましょう。",
+          "自分の手で仕上げた成果物を、一枚のポートフォリオにまとめて見せましょう。"
+        ],
+        "w": "神経がとがった日に会社の人との縁を切らないこと。決断は一日置いてからにしましょう。"
+      },
+      {
+        "b": "壬の日柱は、場を大きく見るタイプ。報酬が少し少なくても、成長できる舞台を選べば長く勝てます。2027年は協業や外部からの提案がよく来るので、条件と役割を確かめたうえで一番の一つだけを掴みましょう。大きな舞台ほど、自分が担う役割の境目をはっきりさせておくことです。",
+        "p": [
+          "新規事業やコミュニティ、プラットフォームのように場を広げる立場が強いです。",
+          "提案がいくつも来たら、成長幅が最も大きい一社だけを選びましょう。",
+          "役割の範囲と成果の基準を曖昧にせず、最初の週に書類で確かめましょう。"
+        ],
+        "w": "いくつもの提案を同時に天秤にかけているうちに、いい席を両方とも逃さないように。"
+      },
+      {
+        "b": "癸の日柱は、表に出さなくても流れを読み、相手の本音を先に掴むタイプ。2027年は静かに情報を集めておき、条件がはっきりしたところで交渉を始めるのが得です。その間に集めた資料と記録が、決め手となる場面で自分を前に押し出します。",
+        "p": [
+          "企画や戦略、資料調査のように、人が見落とした情報が武器になる立場が合います。",
+          "条件がある程度出ている場所にだけ動き、曖昧なら待って確かめましょう。",
+          "自分が作った情報や企画案は記録に残しましょう。会社にとっても必要です。"
+        ],
+        "w": "不満を胸の内にしまい込むと交渉の時期を逃します。一枚にまとめて上司に出しましょう。"
+      }
+    ]
+  },
+  "money": {
+    "chip": "金運・お金",
+    "title": "日柱で見る2027年 お金が入る通り道と漏れる穴",
+    "labels": [
+      "お金が入る通り道",
+      "お金が漏れる穴",
+      "2027年の実践基準"
+    ],
+    "teaser": "あなたの{stem}の実際の金運の流れと大きなお金を動かす時期は、下の詳しいレポートで続きます。",
+    "items": [
+      {
+        "b": "甲の日柱は、自分の名で結果を出したときにお金がついてくるタイプ。2027年は入る道より出る道を先に塞ぐ年なので、共同事業や保証のように他人の名でお金が動く場は避けるのが賢明です。",
+        "p": [
+          "自分が作った成果と専門性に値段をつける側からお金が入ります。",
+          "共同事業や保証、知人への貸付のように、自分の管理の外でお金が出ていく形が最も危険です。",
+          "仕事を始める前に取り分と支払い時期を書面で決め、それを基準に動きましょう。"
+        ],
+        "w": "顔を見ながらの共同事業の誘いは、数字と責任の範囲から確かめましょう。その場で答えなくていいのです。"
+      },
+      {
+        "b": "乙の日柱は、人を通じて情報と機会が入ってくるタイプで、紹介から来た小さな収入が芽になりやすいです。ただ、関係を保つ費用を決めておかないと、稼いだ分が静かに漏れていきます。関係は広く、財布は固く閉じる一年です。",
+        "p": [
+          "知人の紹介や協業、再販売のように人を経由して入る収入が通り道です。",
+          "関係維持費、申し訳なさで渡したお金、保証に名を連ねることが漏れ口です。",
+          "紹介の収入が入ったら、そのうち一定の割合だけを関係費用に使うと先に決めましょう。"
+        ],
+        "w": "申し訳ない気持ちで貸付や保証に名を連ねないこと。断りの一言は一万円より安いのです。"
+      },
+      {
+        "b": "丙の日柱は、機会を大きくする力が強く入るお金も大きい反面、熱が上がるほど財布も一緒に開きます。2027年は稼いだ分を自動で分けておく仕組みを先に作るのが肝心。入る額が大きいほど、先に取り分ける割合が収益を守ります。",
+        "p": [
+          "新しい仕事や機会、人前に立つ活動から大きなお金が入ります。",
+          "感情が高ぶった日の衝動買いと、人に良く見せたい支出で大きく漏れます。",
+          "入金のたびに一定の割合を自動振替で分け、残ったお金だけで使います。"
+        ],
+        "w": "気分がいい日は大きな決済を夜のカートに入れるだけにしましょう。朝には半分は消えています。"
+      },
+      {
+        "b": "丁の日柱は、人がざっと飛ばす細部からお金を稼ぐタイプで、専門性の込もった成果物一つが収入の道になります。2027年は利回りを追うより、一つの分野で着実に積み上げるほうが残ります。小さな成果物一つが次の収入の扉を開きます。",
+        "p": [
+          "細部が要る仕事、自分が得意な一つの分野の成果物が収入になります。",
+          "確実になってからやるという先延ばしと、小さな損失を避けようとして逃す機会で漏れます。",
+          "稼ぐ前に一か月分の生活費を別に取り分けてから始めましょう。"
+        ],
+        "w": "「確実になってから」と機会を人に譲らないこと。半分は守り、半分だけ試してみましょう。"
+      },
+      {
+        "b": "戊の日柱は、大きなお金と大きな仕事を任されても揺れない力があり、資産を守るのが得意です。2027年は縛られているお金を見直し、情で長く引いてきた取引を整理するほうが通帳が厚くなります。一度決めた損失の限度は最後まで守るのがいいでしょう。",
+        "p": [
+          "長く積み上げた信頼と資産から安定した収益が出ます。",
+          "情で引いてきた取引、うまくいかない投資に未練を残して縛った元本で漏れます。",
+          "三か月以内に整理する取引を一つ決め、損失の限度まで先に決めておきましょう。"
+        ],
+        "w": "うまくいかない取引に未練を残して元本を縛らないこと。整理するときが最も得なときです。"
+      },
+      {
+        "b": "己の日柱は、漏れるお金をうまく塞ぎ、実入りを残すタイプ。大きな収益より固定費を整えるほうで年末の差が大きく開きます。2027年は小さな収入のルーティンを一つ足すのがいちばん現実的なお金の戦略です。固定費の点検は月に一度、同じ日にまとめて行いましょう。",
+        "p": [
+          "副業や少額の積立、固定収入のように着実に積み上がる道がよく合います。",
+          "小さな利益に満足している間に通り過ぎる大きな機会と、漏れるサブスクや固定費です。",
+          "固定費を削って作った差額は自動振替で縛り、大きな決断は三日後にしましょう。"
+        ],
+        "w": "小さな利益を一つ掴もうとして5〜6月の大きな提案を断ると、年末に後悔が残ります。"
+      },
+      {
+        "b": "庚の日柱は、判断が早い分だけ損益も大きく出るタイプなので、大きなお金ほど速さより順番が大事です。2027年は条件と損失の限度を先に決めてから動けば、大きな損なしに早い決断の利点を活かせます。",
+        "p": [
+          "決断力が要る取引、早く整理する側からお金が入ります。",
+          "条件を確かめる前の「とりあえず」と、感情的な損切りで大きく漏れます。",
+          "大きなお金を動かす前に、損失の限度と期限を紙に書いてから始めましょう。"
+        ],
+        "w": "条件確認前の「とりあえず買い」は最も高くつく選択です。一日待つだけでも値が見えてきます。"
+      },
+      {
+        "b": "辛の日柱は、目利きと基準で品質の差を生むタイプで、大きなお金は安全な形でまとめておくほうが勝てます。2027年は評判がお金につながる年なので、無理な投資より自分の実力の値打ちを上げるほうが確かです。",
+        "p": [
+          "ブランドや好み、専門性が値として認められる道が強いです。",
+          "怪しげな勧誘、ハイリスク商品、人に任せきりの運用で漏れます。",
+          "収益を増やす前に、固定費と保険・サブスクを基準に合わせて整えましょう。"
+        ],
+        "w": "ハイリスク商品の勧誘には一拍遅れて答えましょう。「今はいいです」で足ります。"
+      },
+      {
+        "b": "壬の日柱は、アイデアがお金に変わるタイプで、いくつもの収入源のうち実際に現金が回る一つを見つけるのが勝負です。2027年は先に渡して後で受け取る条件を避け、現金が回る側に集中しましょう。収入が入ったら、その一部はすぐ分けておくのが安全です。",
+        "p": [
+          "アイデアやコンテンツ、新しい事業からお金が入ります。",
+          "先に出して後で受け取る形、複数の事業に同時に出費することで漏れます。",
+          "新しい収入源を始める前に、いま入っているお金の流れを先に整えましょう。"
+        ],
+        "w": "一度に三つの事業を広げると、収入より支出が先に大きくなります。一つ終えてから次を開きましょう。"
+      },
+      {
+        "b": "癸の日柱は、人より早く情報を読んで実利を取るタイプで、小さな手がかりが収益につながりやすいです。2027年はひとりで判断せず取引を記録に残し、根拠があるときだけ動くのが安全です。",
+        "p": [
+          "情報や記録、分析から、人が見落とした収益を先に掴みます。",
+          "不安なときのひとりだけの投資判断と、言わないまま逃す還付・精算金で漏れます。",
+          "取引ごとに日付・金額・理由を一行で残し、月に一度点検しましょう。"
+        ],
+        "w": "不安なほど黙ってひとりで投資を決めないこと。怪しいと思ったら一日置いて眺めましょう。"
+      }
+    ]
+  },
+  "love": {
+    "chip": "恋愛・結婚",
+    "title": "日柱で見る2027年 ご縁が来る時期と結婚へ進むコツ",
+    "labels": [
+      "惹かれる相手のタイプ",
+      "関係が深まる方法",
+      "恋愛タイミングのコツ"
+    ],
+    "teaser": "あなたの{stem}の実際のご縁の時期と結婚の流れは、下の詳しいレポートで続きます。",
+    "items": [
+      {
+        "b": "甲の日柱は、この人と決めると主導権を握って突き進むタイプなので、相手の速さに合わせられるかどうかで関係の長さが決まります。2027年は新しい場や集まりからご縁が開きやすいので、先に決めるより一緒に決める練習をしてみましょう。",
+        "p": [
+          "自分の仕事に芯があり、隣で一緒に育っていこうとする人に惹かれます。",
+          "自分の計画を押し付けず、選ぶ前に一度尋ねる習慣が関係を深めます。",
+          "新しい集まりや新しい場に足を踏み入れるときご縁が開きます。春から目を配ってみましょう。"
+        ],
+        "w": "自分のやり方だけを押し通すと、いいご縁も負担を感じて離れていきます。今日一度は相手の提案に乗ってみましょう。"
+      },
+      {
+        "b": "乙の日柱は、空気を読んで相手に合わせるタイプで、愛されやすい人です。ただ、平気なふりをして我慢しているうちにある日ふっと心を閉ざしやすいので、2027年は望むことを言葉で表したときに関係が長持ちします。表現は少し早めに、期待は少し手放しておきましょう。",
+        "p": [
+          "優しく繊細で、自分の気持ちを静かに見てくれる人に惹かれます。",
+          "我慢する代わりに、望むことを一文で伝えることが関係を深めます。",
+          "周りの紹介や自然な出会いの場でご縁が開きます。春から目を配ってみましょう。"
+        ],
+        "w": "平気なふりをして一度に心を閉ざさないように。寂しさはその日のうちに小さく伝えておきましょう。"
+      },
+      {
+        "b": "丙の日柱は、気持ちが熱くて始まりは早いけれど、冷めるのも早いタイプ。2027年はときめきの速さより、相手が繰り返し見せてくれる行動を基準にする目が必要です。熱が冷めるのを恐れず、冷めても傍に残ってくれる人を見ましょう。",
+        "p": [
+          "さっぱりして正直で、気持ちを隠さない人に惹かれます。",
+          "頭で描いた筋書きより、実際の行動をもとに心を決めるときに深まります。",
+          "4〜6月にご縁が入りやすい時期です。第一印象より二度目の約束を見ましょう。"
+        ],
+        "w": "第一印象のときめきだけで急ぐとすぐ疲れます。一か月は見守ってから決めましょう。"
+      },
+      {
+        "b": "丁の日柱は、じんわり深く惹かれるタイプで、長く傍にいた人の中に本当のご縁が見えることがあります。2027年は頭の中の筋書きより、一度の表現を選ぶことが必要です。これまで心にしまってきた言葉があるなら、今年は短くても口に出してみましょう。",
+        "p": [
+          "気持ちを分かってくれて、小さな変化に気づいてくれる人に惹かれます。",
+          "ひとりで筋書きを書かず、感じたことを一文ずつでも表してみましょう。",
+          "2〜4月に始まり、9〜10月に深まる流れです。長く知る人も見直してみましょう。"
+        ],
+        "w": "ひとりで心を畳んで筋書きばかり書いて機会を逃さないように。今一度尋ねてみましょう。"
+      },
+      {
+        "b": "戊の日柱は、一度心を許すと責任をもって長く続くタイプで、関係が落ち着くと最後まで行く力があります。2027年は結婚を急ぐより、生活のリズムとお金の使い方の相性を確かめるときです。結婚は速さより、同じ拍子で歩けるかが大事です。",
+        "p": [
+          "どっしりして、一度した約束を長く守る人に惹かれます。",
+          "一緒に暮らす日常のリズムが合うか、一緒にいて楽かどうかを基準にしましょう。",
+          "3〜5月に、長く関わってきた人との関係を結ぶのにいい時期です。"
+        ],
+        "w": "責任感のせいで合わないご縁を手放せないでいないように。楽かどうかから正直に聞いてみましょう。"
+      },
+      {
+        "b": "己の日柱は、現実的に世話を焼く愛し方をするタイプで、言葉より生活の中で楽さをくれる人とよく合います。2027年は条件表より、一緒にいての楽さを基準に置くと結婚まで無理なく進みます。優しい一言が条件表より長く残ります。",
+        "p": [
+          "倹約家で現実的、生活の中で自分を気にかけてくれる人に惹かれます。",
+          "条件は合うのに気持ちを言葉にしない状態が長引くと、寂しさが積もります。",
+          "春から付き合いが深まり、晩秋に結婚の話が出やすい時期です。"
+        ],
+        "w": "条件ばかり見てときめきを逃さないように。楽さは条件表にはない項目です。"
+      },
+      {
+        "b": "庚の日柱は、好き嫌いがはっきりしていて、惹かれたら一直線、違えばきっぱり整理するタイプ。2027年は相手の欠点一つをどう扱えるかが関係を分けます。好きで突き進む分だけ、相手の話を最後まで聞く練習が必要で、腹が立ったら決断を延ばすほうがいいでしょう。",
+        "p": [
+          "正直で決断が早く、自分の仕事をしっかり持つ人に惹かれます。",
+          "相手の欠点を指摘する前に、その欠点と長く暮らす気があるかを先に自問しましょう。",
+          "4〜6月に惹かれる出会いが来やすいです。一度で結論を出さず、二度は会ってみましょう。"
+        ],
+        "w": "一度で結論を出して切らないこと。もう一度話してみましょう。声の温度を下げるところからです。"
+      },
+      {
+        "b": "辛の日柱は、基準が高くて誰にでも心を開かないタイプ。2027年は自分の基準を少し下げつつも、自分をぞんざいに扱う人は外す目はそのままにしておきましょう。基準が高い分、相手がしてくれた小さなことも見つけて感謝を言葉に残すと、関係がぐっと柔らかくなります。",
+        "p": [
+          "洗練されていて思いやりがあり、自分をぞんざいに扱わない人に惹かれます。",
+          "基準を隠さず、何を望むかを言葉で伝えると深まります。",
+          "3〜5月に、大々的な紹介より、知っている人の中から見直しのご縁が生まれます。"
+        ],
+        "w": "神経がとがった日の一言がいいご縁を遠ざけます。腹が立ったら一日置いてから話しましょう。"
+      },
+      {
+        "b": "壬の日柱は、自由でスケールが大きく、自分を縛らない人に惹かれます。2027年は関係の速さより、同じ方向を見ているかを確かめれば結婚まで行けます。互いの時間を尊重しながらも、未来へ向かう方向が同じかを、今年はその点を確かめるときです。",
+        "p": [
+          "面白くて視野が広く、自分のために時間を使ってくれる人に惹かれます。",
+          "時には未来の話を振って、同じ方向を見ているか確かめてみましょう。",
+          "2〜5月に旅や新しい集まりからご縁が開きやすいです。"
+        ],
+        "w": "確信のない約束で相手を長く待たせないこと。次の約束の日を決めてあげましょう。"
+      },
+      {
+        "b": "癸の日柱は、相手の心をよく読んで細やかに気を遣うタイプ。2027年は相手の言葉を全部受け止めるより、自分の気持ちも落ち着いて言葉にするほうが関係を長く保ちます。相手の機嫌をうかがうのとは別に、自分の気持ちをはっきり伝える練習が必要です。",
+        "p": [
+          "優しく情緒的で、言わなくても気持ちを分かってくれる人に惹かれます。",
+          "察してくれるだろうと期待せず、望むことを言葉で正確に伝えましょう。",
+          "3〜5月に静かに近づいた間柄が、秋に深まるのにいい時期です。"
+        ],
+        "w": "考え過ぎて言葉を控えると、相手は気持ちがないと感じます。一行でも先に送ってみましょう。"
+      }
+    ]
+  },
+  "compat": {
+    "chip": "恋人相性",
+    "title": "日柱で見る恋人相性 — 惹かれる型・ケンカのパターン・対処法",
+    "labels": [
+      "惹かれる相手の型",
+      "よくあるケンカのパターン",
+      "すぐ解く対処法"
+    ],
+    "teaser": "あなたの{stem}の実際の相手別の相性の流れは、下の詳しいレポートで続きます。",
+    "items": [
+      {
+        "b": "甲の日柱は、自分を刺激して一緒に育とうとする人に惹かれます。恋愛でのケンカは、自分が決断をひとりでしてしまうときに始まるので、選ぶ前に一度尋ねる習慣がそのまま対処法になります。相手が自分と違う速さで決めても、それが間違いではないと覚えておきましょう。",
+        "p": [
+          "主観がはっきりしていて、自分の人生に熱心な人に惹かれます。",
+          "自分が計画を決めて通達すると、相手は部下のように感じます。",
+          "決める前に「あなたはどう思う？」と先に聞いて、五分だけ待ってみましょう。"
+        ],
+        "w": "自分の計画どおりに引っ張ると、相手は伴侶ではなく部下になります。今日一つは任せてみましょう。"
+      },
+      {
+        "b": "乙の日柱は、優しく繊細な相手とよく合いますが、不満を遠回しに言ううちに誤解が大きくなります。ケンカになったら、どこが寂しかったかだけをピンポイントで言うのが対処法です。寂しいことをその日に言えないと次に出すのが難しくなるので、小さくてもその場で片付けるのがいいでしょう。",
+        "p": [
+          "表現が優しく、自分の気持ちを細やかに見てくれる人に惹かれます。",
+          "平気と言っておいて心の中では寂しがり、後でまとめて爆発させます。",
+          "今日寂しかった点を一つだけ選び、「ここが寂しかった」と伝えてみましょう。"
+        ],
+        "w": "平気なふりで積み上げると、小さなことが大きく広がります。その日その日に小さく言う習慣をつけましょう。"
+      },
+      {
+        "b": "丙の日柱は、さっぱりして正直な人に惹かれます。ケンカすると先に怒ってすぐ忘れるほうなので、相手が冷たく黙り込むのが一番見慣れないものです。ケンカ直後は一拍おいてから話しましょう。相手が黙っていても気持ちが冷めたわけではないので、冷たい沈黙に怯えず待ってあげましょう。",
+        "p": [
+          "気持ちを隠さず正直に言う人に惹かれます。",
+          "言葉が先に出て、相手にはまだ傷んだ記憶だけが残ります。",
+          "腹が立ったら三十分だけ席を外し、戻ってから最初の一言を低く言いましょう。"
+        ],
+        "w": "言葉が速くて、相手にはまだ傷ついた記憶が残っています。一拍遅らせて言ってみましょう。"
+      },
+      {
+        "b": "丁の日柱は、自分の気持ちを分かってくれる人に惹かれます。不満を言わずに長く傍に置いた挙げ句、ある日ケンカになると、その日のことではなく積もったものが一気に溢れます。相手が機嫌を尋ねる前に、自分から今日どうだったかを話してみましょう。",
+        "p": [
+          "小さな変化に気づき、自分の気分を先に尋ねてくれる人に惹かれます。",
+          "寂しさを言わずに積み上げて、一気にぶちまけます。",
+          "その日の寂しさはその日のうちに一行で言い、相手が言い訳しないよう聞きましょう。"
+        ],
+        "w": "その日の寂しさはその日のうちに一行で言って流しましょう。積もると尾を引く時季になります。"
+      },
+      {
+        "b": "戊の日柱は、どっしりして長く傍にいてくれる人に惹かれます。ケンカのあとも先に歩み寄って解くほうですが、時には寂しさも言葉で出すことを知るべきです。自分が我慢して耐えれば関係が楽になると信じがちですが、心の借りは積もります。",
+        "p": [
+          "約束を守り、つらいときに傍に残ってくれる人に惹かれます。",
+          "我慢して耐えているうちに、ある日急に疲れて口を閉ざすパターンが生まれます。",
+          "解いてあげる前に、自分の寂しさを一文で先に出してみましょう。"
+        ],
+        "w": "耐えて我慢するのが美徳ばかりではありません。今日は自分が寂しい理由を先に言ってみましょう。"
+      },
+      {
+        "b": "己の日柱は、現実的に気にかけて楽さをくれる人に惹かれます。小さな嘘を一つ大きく覚えているタイプなので、相手が申し訳ないときは正直に言うのが早い対処法です。謝罪を言葉で片付けられる二人が長く続きます。言い訳は一行も要りません。",
+        "p": [
+          "生活力があって自分を実際に気にかけてくれる人に惹かれます。",
+          "小さな嘘が見つかると、その後はなかなか心を開きません。",
+          "互いに申し訳ないことがあったら、言い訳より先に事実を伝えましょう。"
+        ],
+        "w": "小さな嘘も積み重なると修復しにくくなります。今からでも正直に言うほうがいいのです。"
+      },
+      {
+        "b": "庚の日柱は、正直な人に惹かれますが、ケンカも直球なので言葉が刃のように鋭くなります。勝ちたいとき一回休めば関係が生き返ります。二人とも正しいと思う言い争いほど、今日は自分から先に笑い、いつでも続きを話そうと言ってみましょう。",
+        "p": [
+          "言葉と行動が一致し、気持ちを正直に表す人に惹かれます。",
+          "勝ちたい気持ちで、言葉が刃のように鋭くなります。",
+          "勝ちたくなったら一度息を吸って、「私が望むのは」で言葉を言い換えましょう。"
+        ],
+        "w": "勝つ会話より守る関係を選びましょう。一度は先に笑ってあげましょう。"
+      },
+      {
+        "b": "辛の日柱は、洗練されて思いやりのある人に惹かれます。相手の小さな無関心も長く覚えているタイプなので、寂しいことは言葉で確かめて流しましょう。相手が自分を長く見ているからこそ小さなミスも目に入るのです。それを自分が足りないという意味だけで受け取らないでください。",
+        "p": [
+          "清潔で洗練されていて、自分に細やかに接する人に惹かれます。",
+          "小さな無関心も長く覚えていて、表情にだけ出します。",
+          "寂しいことがあったら推測せず、「これがちょっと寂しかった」と一度確かめましょう。"
+        ],
+        "w": "表情だけで寂しさを表すと、相手は気づけません。言葉で確かめましょう。"
+      },
+      {
+        "b": "壬の日柱は、面白くて視野の広い人に惹かれます。恋愛が慣れてくると関心が思いがけないほうへ流れやすいので、日常の小さな約束を守ることが対処法です。面白い会話だけで関係が長く続くわけではありません。慣れた日常の約束が相手にとって信頼として積もります。",
+        "p": [
+          "面白くて視野が広く、自分を退屈させない人に惹かれます。",
+          "慣れると関心が別のほうへ流れ、約束を軽く流します。",
+          "週に一度、小さな約束を一つ決めて必ず守ってみましょう。"
+        ],
+        "w": "興味が冷めたのではなく、心が別のほうに傾いていないか見てみましょう。今日は一つに集中を。"
+      },
+      {
+        "b": "癸の日柱は、優しく情緒的な人に惹かれます。相手の言葉を全部受け入れるより、寂しい部分は落ち着いて指摘して言うときにケンカが長引かずに済みます。相手が話すとき最後まで聞くのもいいですが、自分が寂しい部分を言葉にして手放す練習が必要です。",
+        "p": [
+          "優しく情緒的で、自分の話を最後まで聞いてくれる人に惹かれます。",
+          "考え過ぎて一拍遅れた返事をしたり、寂しさを遠回しに言ったりします。",
+          "寂しい部分は落ち着いて指摘して伝え、相手の話も最後まで聞いてみましょう。"
+        ],
+        "w": "考え過ぎて一拍遅れた返事が誤解を大きくすることがあります。今感じた気持ちから話してみましょう。"
+      }
+    ]
+  },
+  "reunion": {
+    "chip": "復縁",
+    "title": "日柱で見る2027年 復縁の可能性とタイミング",
+    "labels": [
+      "連絡のタイミング",
+      "また惹かれるポイント",
+      "絶対に避けたい行動"
+    ],
+    "teaser": "あなたの{stem}の実際の復縁の時期と相手別の流れは、下の詳しいレポートで続きます。",
+    "items": [
+      {
+        "b": "甲の日柱は、先に連絡したい気持ちが大きくても、誇りのせいで詰まってしまうタイプ。相手が離れた理由を一行に整理したうえで、春（3〜5月）に短く軽い連絡で扉を叩くのが効果的です。その一行を書くまでは連絡しないでください。",
+        "p": [
+          "3〜5月。短く軽い安否の連絡が負担になりにくいです。",
+          "誇りを張っていた自分から先に、正直に後悔を伝えるときにまた惹かれます。",
+          "同じ言葉を繰り返して引き止めること、感情が先走った長文のメッセージ。"
+        ],
+        "w": "同じ言葉でしがみつくと相手はもっと遠ざかります。一度連絡したら返事は待ちましょう。"
+      },
+      {
+        "b": "乙の日柱は、未練と気遣いが混ざって、相手の消息ばかりを眺めて長く見守るタイプ。2027年は距離を置いて自分の日常に集中し、晩夏（8〜9月）に軽く安否を尋ねるほうが自然です。相手の返事を予想する前に、自分の日常を先に整えましょう。",
+        "p": [
+          "8〜9月。時間が経って気持ちが落ち着いてからの軽い安否が届きやすいです。",
+          "ひとりでもうまくやっている姿を見せるとき、また惹かれます。",
+          "相手のSNSを行き来して様子をうかがうこと、おどおどした連絡。"
+        ],
+        "w": "おどおどして連絡するくらいなら、自分のリズムを先に取り戻しましょう。それが相手にも魅力に映ります。"
+      },
+      {
+        "b": "丙の日柱は、恋しくなるとすぐ連絡したくなるタイプなので、その熱が相手を圧迫することがあります。2027年は先に一か月以上気持ちを落ち着けてから、軽いきっかけで連絡しましょう。急ぐほど連絡は短く、言葉は軽くするのがこのタイプのポイントです。",
+        "p": [
+          "一か月以上気持ちが落ち着いてから、小さなきっかけで連絡するのがいいです。",
+          "自分の傍で笑っていた明るい姿を思い出させるとき、また惹かれます。",
+          "泣いてすがる長文、酔った夜の連絡、感情が過熱した状態での連絡。"
+        ],
+        "w": "感情が過熱した状態ではいいタイミングも逃します。その日は連絡を延ばし、翌日に送りましょう。"
+      },
+      {
+        "b": "丁の日柱は、別れたあとも理由を何度も噛みしめて長く抱えるタイプ。相手が離れた点を正確に押さえ、秋（9〜10月）に一度の正直な対話で試してみましょう。相手がそのときなぜ心を閉ざしたかを知るのが先です。",
+        "p": [
+          "9〜10月。気持ちが落ち着いたときの正直な対話がよく合います。",
+          "相手の痛い点を正確に押さえ、申し訳なさを伝えるときにまた惹かれます。",
+          "ひとりで結論を出して心を畳むこと、理由を勝手に作り上げて罪悪感を与えること。"
+        ],
+        "w": "ひとりで結論を出して心を畳む前に一度確かめましょう。聞く前は答えはわかりません。"
+      },
+      {
+        "b": "戊の日柱は、一度情が移ると長く未練を引くタイプ。相手の変わった姿を確かめないまま恋しさだけが大きくなりやすいので、2027年は会うのを急ぐより、短い連絡で相手の今を先に確かめましょう。",
+        "p": [
+          "春から初夏の間、短い連絡で相手の今の状態を先に確かめましょう。",
+          "変わらない信頼感とどっしりさを見せるとき、また惹かれます。",
+          "情でしがみつくこと、恋しさだけを掲げて会うのを急かすこと。"
+        ],
+        "w": "情でしがみつくと、同じ場所でもう一度傷つきます。相手の今を先に確かめましょう。"
+      },
+      {
+        "b": "己の日柱は、現実的に損得を量りながらも、情のせいで整理を延ばすタイプ。やり直しても同じ問題が繰り返されるかから確かめてみて、2027年の上半期に結論を出すのがいいでしょう。恋しさと未練が混ざっているのか、また会ったら変わるものがあるのかから整理してみましょう。",
+        "p": [
+          "1〜3月。新年の初めに結論を出そうとする気持ちになる時が最も現実的です。",
+          "現実的な計画と責任感を見せるとき、また惹かれます。",
+          "恋しさと未練を勘違いすること、相手の問題を全部自分が解決しようとすること。"
+        ],
+        "w": "恋しさと未練を勘違いすると時間だけをさらに捨てます。同じ問題が繰り返されるか先に書いてみましょう。"
+      },
+      {
+        "b": "庚の日柱は、終わったら終わったと気持ちが早く整理されるほうですが、相手から先に来ると一刀両断に断ることもあります。2027年は冷たい結論より、今の自分の状態を先に点検してみましょう。相手が先に来たからといってすぐ答えず、一日置いてからもう一度考えましょう。",
+        "p": [
+          "相手が先に連絡してきたとき、答える前に一日考える時間を置きましょう。",
+          "冷たい結論より正直な気持ちを出すときに、また惹かれます。",
+          "怒った状態での断固たる拒絶、クールなふりをして陰で未練を引くこと。"
+        ],
+        "w": "怒った状態の断固さは、関係を回復する機会まで切り落とします。一日経ってから答えましょう。"
+      },
+      {
+        "b": "辛の日柱は、傷を長く覚えていて、連絡一回で心が揺れやすいです。2027年は相手の謝罪が本心かを行動で確かめ、時間を置いて決めましょう。相手の謝罪が繰り返されるときも、行動が変わったかを見る目を失わないでください。",
+        "p": [
+          "相手の謝罪が行動で証明され始めたときに答えましょう。",
+          "傷だけを並べず、相手の本心を確かめようとする態度にまた惹かれます。",
+          "一度の連絡に揺れてすぐ結論を出すこと、過去の傷を繰り返しほじくること。"
+        ],
+        "w": "寂しい記憶ばかりが残っているなら、その連絡はむしろ毒です。行動が変わったかから見ましょう。"
+      },
+      {
+        "b": "壬の日柱は、流れが開けば未練より新しい始まりのほうが早いタイプ。2027年は相手の連絡を待つより自分の人生の方向を先に定めると、復縁も新しいご縁も自然についてきます。未練が少し残っていても、新しい季節を迎える気持ちになれたら先に動いてみましょう。",
+        "p": [
+          "いつでもいいので、自分の人生の方向を定めてから連絡しましょう。",
+          "新しい姿と自信を見せるとき、また惹かれます。",
+          "軽い興味で連絡すること、以前のままの自分の姿だけを見せること。"
+        ],
+        "w": "軽い興味で連絡すると、相手は本心を疑います。言いたいことを一つにまとめておきましょう。"
+      },
+      {
+        "b": "癸の日柱は、相手の本心をよく読むけれど、連絡しようか迷いながら時間を過ごすタイプ。2027年は一か月以内に締め切りを決めて、短い連絡で答えを確かめてみましょう。相手の返事をどれだけ分析しても、自分が言う一言には代われません。",
+        "p": [
+          "一か月以内に締め切りを決め、短い連絡で答えを確かめてみましょう。",
+          "相手の本心を読む細やかさと正直な一言が、また惹かせます。",
+          "果てしなく迷うこと、相手の返事を長く分析してひとりで結論を出すこと。"
+        ],
+        "w": "果てしなく迷っていると相手の決心を見逃します。今週中に一度は連絡してみましょう。"
+      }
+    ]
+  },
+  "makemine": {
+    "chip": "あの人攻略",
+    "title": "日柱で見る攻略法 — 相手の心が開く距離の取り方",
+    "labels": [
+      "好感を上げる一手",
+      "会話・LINEのコツ",
+      "押し引きの黄金比"
+    ],
+    "teaser": "あなたの{stem}の実際の相手別の攻略の流れは、下の詳しいレポートで続きます。",
+    "items": [
+      {
+        "b": "甲の日柱は、好きになると一直線で速さを惜しまないタイプ。2027年は告白のタイミングを遅らせ、こまめに会って軽く誘う回数で勝負しましょう。好きなほど少し速さを落とし、相手が自分を知る時間を与える余裕が必要です。",
+        "p": [
+          "告白より先に、軽く一度会える場を作ってみましょう。",
+          "長く質問せず、一つのことについて相手の話を最後まで聞いてみましょう。",
+          "先に連絡する割合は半分ずつが似合います。相手が先にする余地を残しましょう。"
+        ],
+        "w": "一度に全部を確信させようとすると相手は負担を感じます。告白は三度目の出会いのあとです。"
+      },
+      {
+        "b": "乙の日柱は、相手の機嫌をよく読んで自然に近づくタイプ。2027年は周りの人を通じて自然な出会いの場を作るのが効率的です。ひとりで焦れて待つより、自然に顔を合わせる場を一度作れば流れが変わります。",
+        "p": [
+          "共通の知人を通じた集まりで自然な出会いを作ってみましょう。",
+          "相手が話した小さな好みを覚えて、次に一度振ると大きく効きます。",
+          "相手が先に連絡した分だけ返せば十分です。焦りは下ろしましょう。"
+        ],
+        "w": "相手の反応ばかり見て次の誘いを出せないでいないように。今週に一度は誘いましょう。"
+      },
+      {
+        "b": "丙の日柱は、好意があっても態度が重くならないことが肝心。2027年は連絡の密度を下げ、実際に会ったとき笑いを届けるほうが通ります。ときめきを一度に全部見せず、会うたびに一つずつ笑いを残しましょう。",
+        "p": [
+          "会ったときに笑いを届ける人が、いちばん大きな一手です。",
+          "すぐ返信するより、一日に二度ほど長くやり取りするほうがいいです。",
+          "先に3、返ってきたら1くらいの割合が負担なくていいです。"
+        ],
+        "w": "連絡の嵐は好意より負担として覚えられます。続けて二通以上送らないでください。"
+      },
+      {
+        "b": "丁の日柱は、好きな気持ちを抱えて細かく気遣うタイプ。2027年は質問を一つに減らし、相手の答えに耳を傾けるほうが刺さります。好きな気持ちを隠すばかりだと相手は気づけないので、小さな表現をこまめに残しましょう。",
+        "p": [
+          "相手の言葉をよく覚えておき、次の会話で一度振ってみましょう。",
+          "質問を一つに減らし、相手の答えに反応を細かく残しましょう。",
+          "先にする連絡と受ける連絡が同じくらいのとき、楽になります。"
+        ],
+        "w": "相手の反応を分析し過ぎず直接聞いてみましょう。推測より一言で足ります。"
+      },
+      {
+        "b": "戊の日柱は、じっと立って待っているうちに機会を逃しやすいです。2027年は先に一歩近づき、お願いを一つ軽く投げてみましょう。先に近づくのが照れくさくても、小さなお願いとありがとうの一言が相手の心に扉を開きます。待つ時間が長いほど距離は冷めやすいものです。",
+        "p": [
+          "小さなお願い一つで軽く近づいてみましょう。お願いのあとにありがとうと言うのがポイントです。",
+          "長く説明せず、相手が気楽に答えられる質問を選びましょう。",
+          "一度声をかけたら、次は相手がかける余地を十分に残しましょう。"
+        ],
+        "w": "待つばかりでいると相手が別の人に心を向けやすいです。今週先に一度声をかけてみましょう。"
+      },
+      {
+        "b": "己の日柱は、相手の生活に自分の居場所をそっと作るのが強み。2027年は小さな関心をこまめに見せ、焦らないのが通ります。相手に必要なことをこまめに気にかけながら、自分の気持ちが好意だということを忘れずに表してみましょう。",
+        "p": [
+          "相手が実生活で必要なことを小さく気にかけてあげましょう。小さな親切が積もります。",
+          "安否を尋ねるとき、曜日と時間をこまめに合わせて送ると自然です。",
+          "相手が先に連絡する間隔を尊重し、自分のペースだけを押さないように。"
+        ],
+        "w": "気にかけるばかりで好意を表さないと友達で固まります。一度は好きだという言葉を添えましょう。"
+      },
+      {
+        "b": "庚の日柱は、好きならすぐ告白するタイプで、直球が通ることもあります。2027年は直球の前に雰囲気を作る時間を一度置きましょう。告白が早いほど相手は準備する時間がありません。もう一度雰囲気を作って、そこで正直に言いましょう。",
+        "p": [
+          "直球の前に、一度ご飯やコーヒーで雰囲気を作ってから告白しましょう。",
+          "遠回しに言わず、正直に好きだと言うのが通ります。",
+          "相手が答える余地を与え、一度は待ってみましょう。"
+        ],
+        "w": "告白を急ぐと、相手は理由を聞く前に固まります。三度目の出会いのあとに言いましょう。"
+      },
+      {
+        "b": "辛の日柱は、好意を感じても基準が高く、心の扉をゆっくり開くタイプ。2027年は自分の基準を相手に突きつけず、いいところを先に言ってあげましょう。好意があっても評価するように言うと、相手には自分の欠点だけが残ります。いいところから伝えてください。",
+        "p": [
+          "相手の欠点ではなく、いいところを先に言ってあげましょう。",
+          "自分の基準を評価のように言うより、一緒に良かった瞬間を分け合いましょう。",
+          "心に響いた分だけ反応し、合わせようと無理はしないでください。"
+        ],
+        "w": "相手の欠点を言う前に好意から伝えてください。順番が変わると全部逃げます。"
+      },
+      {
+        "b": "壬の日柱は、面白くてセンスのある会話で相手を引き寄せるタイプ。2027年は一度にいろいろな魅力を見せようとせず、一つに集中して信頼感を与えましょう。面白い会話に真面目な一言を混ぜると、軽くない、頼れる人に映ります。",
+        "p": [
+          "相手の関心を一つ掴んで、面白い話につなげてみましょう。",
+          "面白い言葉ばかりでなく、真面目な話も一度混ぜてみましょう。",
+          "押し引きよりこまめさが通ります。一度にいろいろな魅力を見せようとしないこと。"
+        ],
+        "w": "軽すぎる態度は相手に本心を疑わせます。真面目な日を一度作ってみましょう。"
+      },
+      {
+        "b": "癸の日柱は、相手の言葉をよく受け止めて共感するタイプ。2027年は好意を気配だけで済ませず、一度ははっきり表しましょう。共感をよくしてあげる分だけ、相手は自分が好きだという言葉を待っています。一度ははっきり好きだと言ってください。",
+        "p": [
+          "相手の言葉に共感を一行足してあげましょう。それが好意として積もります。",
+          "返信は長く書かず、相手が反応できる言葉を一つ残しましょう。",
+          "先に連絡した分だけ、受けるときは少しゆっくり返してみましょう。"
+        ],
+        "w": "遠回しに言うと、相手はただの親切と受け取ります。一度ははっきり好きだと表しましょう。"
+      }
+    ]
+  },
+  "comprehensive": {
+    "chip": "総合鑑定",
+    "title": "日柱で見る生まれ持った気質と2027年の立ち位置",
+    "labels": [
+      "生まれ持った武器",
+      "繰り返す人生の課題",
+      "2027年に場を広げる法"
+    ],
+    "teaser": "あなたの{stem}の生まれ持った命式と大運の流れは、下の詳しいレポートで続きます。",
+    "items": [
+      {
+        "b": "甲の日柱は、場を開いて前に進む気質で生まれています。2027年は自分の名と責任が一緒に大きくなりますが、命式で自分を支える気が何かを確かめてこそ力が残ります。四柱推命と紫微斗数を合わせて見ると、今どの位置にいるかが鮮明になります。",
+        "p": [
+          "新しい場を開いて進む推進力、危機で中心を保つ力が武器です。",
+          "全部ひとりで背負って報酬を人に譲る癖が一生の課題です。",
+          "2027年は自分の名で始めることを一つに絞り、条件を書面で残しましょう。"
+        ],
+        "w": "推進力だけを信じて命式の足りない気をいたわらないでいがちです。休む時間を予定に入れましょう。"
+      },
+      {
+        "b": "乙の日柱は、柔らかくつないで状況に合わせる気質。2027年は人と人のつながりが機会になりますが、自分のペースを守るのが一生の課題です。もともと人と人との潤滑油を担いやすい気質なので、その力をどこに使うか決めるのが大事です。",
+        "p": [
+          "人と人をつなぐ感覚、どこにも根を張れる適応力が武器です。",
+          "周りに合わせるうちに、自分の分を逃しやすいです。",
+          "2027年はいいつながりを一つ選んで深く積み、要らない頼みは切りましょう。"
+        ],
+        "w": "周りに合わせるうちに、自分の分を逃しやすいです。今週は自分の時間を先に埋めましょう。"
+      },
+      {
+        "b": "丙の日柱は、人を惹きつけ舞台を明るくする気質。2027年はその存在感が輝きますが、いつ休み、どこに火を移すかは命式と大運を見て決まります。人を照らす気質な分だけ、体力と感情の器も合わせて見る必要があります。",
+        "p": [
+          "人を惹きつける存在感と、場を広げるエネルギーが武器です。",
+          "気が満ちるとき体力を使いすぎ、感情の起伏に耐えるのが課題です。",
+          "2027年は舞台を一つ選んで集中し、稼いだお金と体力を一定の割合で分けておきましょう。"
+        ],
+        "w": "気が満ちるときほど体力を雑に使わないこと。大事な日の前日は早めに止めましょう。"
+      },
+      {
+        "b": "丁の日柱は、暗闇でも一点を照らす集中と繊細さの気質。2027年は一つの分野を深く掘った分だけ値打ちがついてきます。小さな細部を見逃さない目は、人が見えない機会を見つける力です。その目をどこに使うかさえ決めれば、今年は実りがついてきます。",
+        "p": [
+          "細部を正確に掴む集中力と、最後まで仕上げる粘りが武器です。",
+          "ひとりで筋書きを長く回して、決定的なタイミングを逃すのが課題です。",
+          "2027年は一つの分野を決めて、今月小さな成果物を一つ世に出しましょう。"
+        ],
+        "w": "完璧主義が自分を削らないよう呼吸を整えましょう。八割で出す練習をしましょう。"
+      },
+      {
+        "b": "戊の日柱は、大きな山のように留まって人を包む気質。2027年は頼れる人として覚えられますが、荷を分け合う知恵が必要です。大きな山として場を守る力はありますが、その重さをひとりで背負おうとすると、周りに寄りかかる隙がなくなります。",
+        "p": [
+          "なかなか揺れないメンタルと、大きな仕事を任されても信頼される力が武器です。",
+          "情のせいで長く引いてきた縁と取引を整理するのが課題です。",
+          "2027年は自分の分を堂々と取り、背負った仕事のうち一つを任せてみましょう。"
+        ],
+        "w": "ひとりで耐えるのが強さではありません。つらいことは一つでも分けてみましょう。"
+      },
+      {
+        "b": "己の日柱は、現実感覚と包容力で人を楽にする気質。2027年は小さく始めたものが大きく育つ区間です。小さなものを見逃さず気にかける感覚が財産になり、今年のこまめさが来年の元手になります。焦らない姿勢が強みです。",
+        "p": [
+          "漏れるお金を塞いで実入りを残す感覚、こまめな管理力が武器です。",
+          "安全だけを追って、自分を育てる大きな機会を逃すのが課題です。",
+          "2027年は小さな収益のルーティン一つと、新しい技術一つを足してみましょう。"
+        ],
+        "w": "安全だけを追うと、自分を育てる大きな機会を逃しやすいです。一つだけ試してみましょう。"
+      },
+      {
+        "b": "庚の日柱は、善し悪しを分けて素早く決断する気質。2027年は固くなる年ですが、その力が人を切らないよう方向が大事です。早い決断と善し悪しを分ける力は大きな武器ですが、言葉の温度を下げないと人を失いやすいです。",
+        "p": [
+          "危機で冷静に答えを出す判断力と、素早い決断が武器です。",
+          "直球の一言が相手には刃のように刺さり、人を失うのが課題です。",
+          "2027年は自分の基準に合う新しい場を選び、言葉の温度を一段下げましょう。"
+        ],
+        "w": "決断が早い分だけ言葉が先走らないように。結論より理由を先に言ってみましょう。"
+      },
+      {
+        "b": "辛の日柱は、精巧な感覚と基準で完成度を引き上げる気質。2027年はその洗練が輝きますが、自分に向かう神経の鋭さも一緒に手なずける必要があります。精巧な感覚はそのまま値になる武器です。ただ、自分の基準で自分を削りすぎないことが大事です。",
+        "p": [
+          "人が見落とす品質の差を生む目利きと、揺れない基準が武器です。",
+          "自分の基準に合わないものに、心を早く閉ざすのが課題です。",
+          "2027年は成果物を整えて見せ、神経がとがった日の決断は延ばしましょう。"
+        ],
+        "w": "自分の基準で自分を傷つけないよう余裕を。八点の今日を認めてあげましょう。"
+      },
+      {
+        "b": "壬の日柱は、大きな流れを読んでしなやかに広げる気質。2027年はそのスケールが機会になりますが、どこへ流れるかは大運が決めてくれます。アイデアをいくつもの枝に伸ばす代わりに、一本を最後まで育てる練習が今年の課題です。",
+        "p": [
+          "大きな場を読む洞察力と、変化にしなやかに乗る機動力が武器です。",
+          "アイデアをいくつもの枝に流してしまい、締めくくりを逃すのが課題です。",
+          "2027年は広げた仕事のうち実際に現金になる一つに集中し、残りはたたんでおきましょう。"
+        ],
+        "w": "アイデアだけ流すと成果物が残りません。今日一つだけ終わらせてみましょう。"
+      },
+      {
+        "b": "癸の日柱は、静かに観察して先に気づく直感の気質。2027年はその目が機会を掴みますが、内側にしまい込むとむしろ力になります。察しが早く先に気づく力は武器ですが、胸の内だけで抱えると、その力が自分を疲れさせます。",
+        "p": [
+          "相手の隙と本心を見抜く直感、静かに実利を取る賢さが武器です。",
+          "考えが多くて実行を延ばし、つらいのを隠すうちに一気に疲れるのが課題です。",
+          "2027年は数字と根拠を持って自分の分を求め、大事な取引は記録に残しましょう。"
+        ],
+        "w": "ひとりだけの考えで結論を出さないこと。大事な悩みは一人にでも話してみましょう。"
+      }
+    ]
+  },
+  "period": {
+    "chip": "大運・最盛期",
+    "title": "日柱で見る最盛期 — いつ場を広げるか",
+    "labels": [
+      "最盛期のスイッチ条件",
+      "いま手放すもの",
+      "チャンスをつかむ速度"
+    ],
+    "teaser": "あなたの{stem}の実際の大運の区間と最盛期の時点は、下の詳しいレポートで続きます。",
+    "items": [
+      {
+        "b": "甲の最盛期は、もっと大きな場を任される時点に来ます。2027年は準備した実力を世に出す区間なので、今から五〜十年の大きな計画を立てておくといいでしょう。",
+        "p": [
+          "自分の名で大きな場を任されるとき、最盛期のスイッチが入ります。",
+          "ひとりで全部できるという誇りを手放しましょう。",
+          "機会が来たら条件を確かめてすぐ掴みましょう。迷いが長いと人が持っていきます。"
+        ],
+        "w": "最盛期を待って準備を怠ると、そのまま通り過ぎます。今年始めることを一つ決めましょう。"
+      },
+      {
+        "b": "乙の最盛期は、人と人の間で中心の席が定まるときに来ます。2027年はいいご縁を選んで深く積むほど次の時期が大きくなります。このときは、周りに誰が残っているかが成否を分けます。",
+        "p": [
+          "人の間で自分が中心になってつなぐとき、最盛期のスイッチが入ります。",
+          "広く知らせるばかりで深くない縁を手放しましょう。",
+          "機会はゆっくり確かめるが、条件が合えば迷わず受けましょう。"
+        ],
+        "w": "縁を広げるだけで深く積まないと力になりません。残す人を三人決めてみましょう。"
+      },
+      {
+        "b": "丙の最盛期は、人の視線が自分に集まる時点です。2027年はその舞台が開きやすい年なので、一つの分野で頭角を見せてください。舞台が大きくなっても、ひとりで立とうとしないことです。",
+        "p": [
+          "人の視線が自分に集まり、舞台が大きくなるとき最盛期のスイッチが入ります。",
+          "気負って広げた仕事のうち、結果のないものを手放しましょう。",
+          "機会が来たときに延ばすと熱が冷めます。今月中に動きましょう。"
+        ],
+        "w": "気負って広げるばかりだと、成果が散ってしまいます。二つだけ残しましょう。"
+      },
+      {
+        "b": "丁の最盛期は、一つの分野の職人として認められるときに来ます。2027年は黙々と積んだ専門性が大きな武器に変わります。その時点で見せられる成果物を、今から月に一つずつ積んでおきましょう。",
+        "p": [
+          "一つの分野で職人として認められるとき、最盛期のスイッチが入ります。",
+          "全部を完璧にしようとする気持ちと、散らばった関心を手放しましょう。",
+          "機会は準備が八割のときに掴みましょう。十割を待つと遅れます。"
+        ],
+        "w": "完璧を待って最盛期の扉を逃さないように。今月に一度は出してみましょう。"
+      },
+      {
+        "b": "戊の最盛期は、長く積んだ信頼が一気に実りとして返る時期です。2027年は自分の分を堂々と取ると次の区間が大きくなります。最盛期は耐えた人に訪れるので、今年の黙々さが元手です。",
+        "p": [
+          "長く積んだ信頼が実りとして返るとき、最盛期のスイッチが入ります。",
+          "情のせいで引いてきた縁と仕事のうち、害になるものを手放しましょう。",
+          "機会は急がず確かめるが、条件が合えばすぐ取りましょう。"
+        ],
+        "w": "耐えるばかりで自分の分を逃すと、最盛期も過ぎます。今年は求める練習をしましょう。"
+      },
+      {
+        "b": "己の最盛期は、小さく始めたものがこつこつ積もって財産になるときに来ます。2027年はこまめさがそのまま福になる区間です。小さな習慣が大きく見える区間なので、延ばしていたことを一つ今年中に終わらせましょう。",
+        "p": [
+          "小さな種が財産として積もるとき、最盛期のスイッチが入ります。",
+          "小さな利益に満足し、新しい試みを延ばす癖を手放しましょう。",
+          "機会は先に確かめ、確実になれば遅くなく掴みましょう。"
+        ],
+        "w": "小さな利益に甘んじると大きな流れを逃しやすいです。今年一度は大きな提案を受けてみましょう。"
+      },
+      {
+        "b": "庚の最盛期は、試練を抜けて固くなったあとに訪れます。2027年はその鍛錬の区間なので、耐える力が次の最盛期を作ります。今の苦労が次の最盛期を作るので、耐える理由を忘れないでください。",
+        "p": [
+          "試練を抜けて固くなったあと、最盛期のスイッチが入ります。",
+          "性急な結論と、腹が立った場で放った言葉を手放しましょう。",
+          "機会は速く掴むが、条件を確かめて一日以内に決めましょう。"
+        ],
+        "w": "つらいからと途中で場を投げないこと。2027年は最盛期のすぐ前の区間です。"
+      },
+      {
+        "b": "辛の最盛期は、実力と評判が一緒に上がるときに来ます。2027年は自分の名をかけた成果物が最盛期の扉を開きます。準備した人に機会が開くので、今年は目に見える成果物を一つ残しましょう。",
+        "p": [
+          "実力と評判が一緒に上がるとき、最盛期のスイッチが入ります。",
+          "神経の鋭さで自分を削る癖と、比べることを手放しましょう。",
+          "機会は準備した成果物で証明し、条件が合えばすぐ動きましょう。"
+        ],
+        "w": "神経の鋭さで自分を削らないこと。成果物を一つ見せるだけでも十分です。"
+      },
+      {
+        "b": "壬の最盛期は、大きな流れが自分に合っていくときに来ます。2027年はその水門を開ける年なので、長く引ける一つに集中すると流れが大きくなります。この水門を逃すと、次の流れを待たなければなりません。",
+        "p": [
+          "大きな流れが自分に合っていくとき、最盛期のスイッチが入ります。",
+          "面白さを追って何本もの流れに分かれる癖を手放しましょう。",
+          "機会は流れが開いた瞬間にすぐ乗りましょう。確かめるのはその後で。"
+        ],
+        "w": "面白さを追って何本にも分かれると、流れが干上がります。一本だけ残しましょう。"
+      },
+      {
+        "b": "癸の最盛期は、人が見なかった機会を先に掴む時期です。2027年は小さな手がかりを見落とさない観察力が大きな財産になります。小さな手がかりを見て動く習慣が、次の時期の差を作ります。",
+        "p": [
+          "人が見なかった機会を先に掴むとき、最盛期のスイッチが入ります。",
+          "考えばかり積んで動かない癖と、不安を手放しましょう。",
+          "機会は静かに準備して、確実になれば素早く掴みましょう。"
+        ],
+        "w": "考えばかり積んで動かないと機会を逃します。今週一つを行動に移しましょう。"
+      }
+    ]
+  },
+  "sajutotal": {
+    "chip": "一生の総運",
+    "title": "日柱で見る一生の筋書き — 2027年はどの章か",
+    "labels": [
+      "人生の主役になれる分野",
+      "つまずきやすい分岐点",
+      "10章で見る最大の山"
+    ],
+    "teaser": "あなたの{stem}の一生の筋書きと2027年の章は、下の詳しいレポートで続きます。",
+    "items": [
+      {
+        "b": "甲の日柱の一生は、開いた場に自分の名を刻んでいく筋書きです。若い頃は人に使われる立場でも、節目ごとに自分から旗を挙げるほうへ流れます。十の章で通して読むと、2027年がその何章目に当たるかが見えてきます。",
+        "p": [
+          "自分で旗を挙げて場を開く分野でこそ主役になれます。",
+          "人の下で長く耐えすぎると、最初の分岐で道が細くなります。",
+          "十の章で見ると、中年以降に一度大きく名が通る山が来ます。"
+        ],
+        "w": "誇りだけで下積みを嫌うと、最初の山を足元から崩します。土台の章を飛ばさないこと。"
+      },
+      {
+        "b": "乙の日柱の一生は、人と人を結んで居場所を作っていく筋書きです。大きく目立つ場より、気づけば欠かせない存在になっているのがこのタイプの歩み方。十の章で見ると、ご縁が財産に変わる章がはっきり見えてきます。",
+        "p": [
+          "人をつなぎ、調整する分野でこそ主役になれます。",
+          "周りに合わせすぎて自分の名を出さないと、分岐で埋もれます。",
+          "十の章で見ると、晩年に向けて一度大きな助け船が来る山があります。"
+        ],
+        "w": "合わせるばかりで名前を出さないと、手柄が人のものになります。自分の章に名を書きましょう。"
+      },
+      {
+        "b": "丙の日柱の一生は、人を照らして場を大きくする筋書きです。目立つことが重荷でなく、多くの人に見られるほど力が出るタイプ。十の章で見ると、火が盛んになる章と、それを静かに保つ章が交互に来るのがわかります。",
+        "p": [
+          "人前に立ち、場を盛り上げる分野でこそ主役になれます。",
+          "熱に任せて手を広げすぎると、燃料が尽きる分岐があります。",
+          "十の章で見ると、壮年で一度大きな舞台が来る山があります。"
+        ],
+        "w": "火が盛んな章で飛ばしすぎると、次の章で息切れします。休む章も予定に入れましょう。"
+      },
+      {
+        "b": "丁の日柱の一生は、一つの灯りを長く灯し続ける筋書きです。派手さより、気づけば手放せない専門性になっているのがこのタイプ。十の章で見ると、地味な積み上げが急に値になる章が来るのがわかります。",
+        "p": [
+          "一つの分野を極める専門家の道でこそ主役になれます。",
+          "慎重さが過ぎて最初の分岐で動きそびれることがあります。",
+          "十の章で見ると、中盤に一度灯りが大きく膨らむ山があります。"
+        ],
+        "w": "灯りを大きく見せようと焦らないこと。細くても消さなければ山は来ます。"
+      },
+      {
+        "b": "戊の日柱の一生は、山のように居場所を作り、人を支える筋書きです。目立たなくても、節目ごとに周りが頼ってくるのがこのタイプの歩み方。十の章で見ると、耐えた章のあとに実りがまとまって来るのが見えてきます。",
+        "p": [
+          "人を支え、場を守る分野でこそ主役になれます。",
+          "情のせいで背負いすぎると、中盤の分岐で身動きが取れなくなります。",
+          "十の章で見ると、後半に一度大きな信頼が形になる山があります。"
+        ],
+        "w": "背負いすぎて山ごと動けなくならないこと。荷を下ろす章も必要です。"
+      },
+      {
+        "b": "己の日柱の一生は、小さなものを育てて豊かにしていく筋書きです。派手な章より、こつこつ積んだものが確かに残るのがこのタイプ。十の章で見ると、地道な章のあとにまとめて実る章が来るのがわかります。",
+        "p": [
+          "人や暮らしを整える分野でこそ主役になれます。",
+          "安全だけを選ぶと、大きな分かれ道を見送ってしまいます。",
+          "十の章で見ると、晩年に向けて小さな実りが重なる山があります。"
+        ],
+        "w": "小さな実りに満足しきらないこと。一度は大きく賭ける章も要ります。"
+      },
+      {
+        "b": "庚の日柱の一生は、試練をくぐるたびに強くなっていく筋書きです。平穏より、局面を整理する役割で力を発揮するタイプ。十の章で見ると、大きな山のすぐ前に必ず試練の章が置かれているのがわかります。",
+        "p": [
+          "局面を整理し、問題を断ち切る分野でこそ主役になれます。",
+          "直球の言葉が過ぎて、味方を減らす分岐があります。",
+          "十の章で見ると、壮年以降に一度大きく立場が固まる山があります。"
+        ],
+        "w": "山の前の試練の章で投げないこと。そこを越えた先に山があります。"
+      },
+      {
+        "b": "辛の日柱の一生は、品質と基準を高めていく筋書きです。人に流されず自分の基準を守るからこそ、後半ほど値打ちが上がるタイプ。十の章で見ると、評判が形になる章がはっきり見えてきます。",
+        "p": [
+          "品質や美、基準を扱う分野でこそ主役になれます。",
+          "基準の高さで人を閉め出すと、分岐で助けが来なくなります。",
+          "十の章で見ると、中盤から後半にかけて一度評価が固まる山があります。"
+        ],
+        "w": "自分の基準で自分を傷つけないこと。上出来で足る章もあります。"
+      },
+      {
+        "b": "壬の日柱の一生は、大きな流れに乗って広がっていく筋書きです。小さくまとまるより、スケールの大きい場でこそ伸びるタイプ。十の章で見ると、流れが大きく開く章と、それをためる章がはっきり分かれています。",
+        "p": [
+          "大きな流れを扱う分野でこそ主役になれます。",
+          "アイデアをあちこちに流すと、最初の分岐で軸がぼやけます。",
+          "十の章で見ると、壮年の一度大きな波に乗る山があります。"
+        ],
+        "w": "波が来る前に流れを分散させないこと。一つの川に絞っておきましょう。"
+      },
+      {
+        "b": "癸の日柱の一生は、静かに見抜いて先に動く筋書きです。目立たない場所から始まっても、気づけば要所を押さえているのがこのタイプ。十の章で見ると、晩年に向けて判断が評価される章が来るのがわかります。",
+        "p": [
+          "情報や人の心を見抜く分野でこそ主役になれます。",
+          "考えすぎて動かないと、分岐の合流点で乗り遅れます。",
+          "十の章で見ると、後半に一度静かな実りが大きくまとまる山があります。"
+        ],
+        "w": "胸の内だけで決めないこと。言葉や記録にした章から道が開きます。"
+      }
+    ]
+  },
+  "tarot": {
+    "chip": "タロット",
+    "title": "タロットで先に確かめたいこと — あなたの日柱が持つ迷い",
+    "labels": [
+      "いま引くべき質問",
+      "カードが指すポイント",
+      "読み解くときの基準"
+    ],
+    "teaser": "あなたの{stem}のいまの問いとタロットの流れは、下の詳しいレポートで続きます。",
+    "items": [
+      {
+        "b": "甲の日柱は、答えは決めておきながら後から揺らぐタイプ。タロットに問う前に、自分が本当に望む結果を一行で書いてみましょう。その一行が出ればカードは選択肢を絞ってくれます。問いが一行に整理されると、カードの答えも鮮明になります。",
+        "p": [
+          "「自分が今先延ばしにしている決断は何か」のような問いがよく合います。",
+          "カードは選択の結果より、自分が目を背けた恐れを指してくれます。",
+          "カードが示した答えを自分の判断と比べて、一行にまとめておきましょう。"
+        ],
+        "w": "いくつもの問いに広げるとカードの答えもぼやけます。問いは一つだけ書きましょう。"
+      },
+      {
+        "b": "乙の日柱は、相手の気持ちが気になってタロットを頼りやすいタイプ。問いをあの人の心より、自分が次に取る行動に変えると答えがぐっと鮮明になります。相手の心をどう思うかに時間を使うより、自分が次に何をするかに焦点を置きましょう。",
+        "p": [
+          "「自分が次にする行動は何か」のように、問いを自分の側へ回してみましょう。",
+          "カードは相手の本心より、自分が気配ばかり見て見落としている合図を指します。",
+          "一枚ではなく全体の流れを見て、自分にできることから決めましょう。"
+        ],
+        "w": "カードに相手の心を全部任せると自分の判断が後ろに下がります。自分の選択を先に書いておきましょう。"
+      },
+      {
+        "b": "丙の日柱は、答えが気になるとすぐカードを開きたくなるタイプ。今の行き詰まりが一時的な感情なのか、本当に決断が要ることなのかから分けてみましょう。今はカードより、その日の調子と気持ちを落ち着けるほうが答えになることが多いです。",
+        "p": [
+          "「今のこの悩みは感情か、決断か？」を先に問うてみましょう。",
+          "カードは自分が急ぐ理由と、それでも見落とせないものを指してくれます。",
+          "結果が気に入らなくても、一日置いて読み直してみましょう。"
+        ],
+        "w": "急ぐ気持ちで問いが変わり続けるとカードは読めません。問いを一つ書いてから始めましょう。"
+      },
+      {
+        "b": "丁の日柱は、もう頭の中で答えをいくつも作ってあるタイプ。タロットはその答えのどれが本物かを確かめるのに使うといいです。カードに問う前に、自分が望む答えは何かを先に書いておくと、読み解きがずっと正直になります。",
+        "p": [
+          "「自分がすでに知っている答えのどれが正しいか」を問うてみましょう。",
+          "カードは筋書きの中で見落とした事実と感情を指してくれます。",
+          "読み解きを一行に書き、実際の状況と合うか数日後にまた見ましょう。"
+        ],
+        "w": "ひとりで筋書きばかり回してタロットまで同じ方向にだけ読まないこと。反対の読みも一行書きましょう。"
+      },
+      {
+        "b": "戊の日柱は、決心が遅い代わりに一度決めると変えにくいタイプ。カードを開く前に、自分に変える意志があるかを先に問うてみましょう。すでに決めてある答えがあるなら、カードにもそれを問うてみましょう。変える意志がなければ答えも揺れます。",
+        "p": [
+          "「自分は本当に変わる意志があるか」をカードより先に問うてみましょう。",
+          "カードは自分が慣れのせいで掴んでいるものを指してくれます。",
+          "カードが示した内容をすぐ結論にせず、一週間後にまた確かめましょう。"
+        ],
+        "w": "カードの結果が気に入らないからといって無視しないこと。不快なカードほど長く残ります。"
+      },
+      {
+        "b": "己の日柱は、結果を損得で量りながらカードを見るタイプ。今の悩みを得るものと失うものに分けて書いてからカードを開きましょう。損得を計算するのはいいことですが、心が楽なほうも後からでも基準に入れないと答えが揺れます。",
+        "p": [
+          "「この決断で自分が得るものと失うものは何か」を書いてみましょう。",
+          "カードは数字に表れない費用と、先延ばしにした問題を指してくれます。",
+          "カードの答えを条件表と比べつつ、心が楽なほうも基準に入れましょう。"
+        ],
+        "w": "タロットの結果を条件表のように読むと意味がぼやけます。心の答えも一緒に書きましょう。"
+      },
+      {
+        "b": "庚の日柱は、答えが出ないとすぐ手放したくなるタイプ。カードが語る答えより、自分が決断を延ばしたい理由は何かを先に見ましょう。早く手放したい気持ちは、答えを延ばしたい気持ちと一緒に育ちます。その気持ちから覗いてみましょう。",
+        "p": [
+          "「自分が決断を延ばす本当の理由は何か」を問うてみましょう。",
+          "カードは自分がすでに出した結論と、その奥に隠れた恐れを指してくれます。",
+          "カードの結果が不快でも一日置いて読み直し、そのときに決めましょう。"
+        ],
+        "w": "結論だけを急いで問い、過程を飛ばさないこと。カードは過程を見せる道具です。"
+      },
+      {
+        "b": "辛の日柱は、相手の本心を細かく確かめたくてタロットを頼るタイプ。問いを細く絞りすぎるより、今の自分に必要なものは何かに広げてみましょう。問いが小さいほどカードの答えはぼやけるので、今日その場でできる行動一つに広げてみましょう。",
+        "p": [
+          "「今の自分に必要なものは何か」のように、自分へ向けた問いがよく合います。",
+          "カードは自分が見えていない相手の努力か、自分の基準の高さを指します。",
+          "カードが語ったことのうち、今できる一つを選んでみましょう。"
+        ],
+        "w": "問いを狭くばかり掘ると答えが出ません。広い問い一つから始めましょう。"
+      },
+      {
+        "b": "壬の日柱は、可能性を広く見るタイプなので、タロットもいくつものテーマに結びつけやすいです。悩みを一つに決めてからカードを開きましょう。悩みがいくつかあるなら、カードの前で最初に居座った一つだけを選んで問いましょう。問いが鮮明なほど答えも鮮明になります。",
+        "p": [
+          "「今いちばん先に整理すべき一つは何か」を問うてみましょう。",
+          "カードはいくつもの選択肢のうち、自分が流してしまった可能性を指してくれます。",
+          "カードの答えを一行に要約して、その一行に集中しましょう。"
+        ],
+        "w": "いくつもの悩みを一度に問うと、カードは何も語れません。悩みは一つだけ書きましょう。"
+      },
+      {
+        "b": "癸の日柱は、気配で答えをもう知っているけれど確かめたくてタロットを頼りやすいです。人の言葉より、自分の直感が合っているかを確かめる用途で使ってみましょう。もう答えを知っている気がするなら、カードに確認だけもらうつもりで一枚だけゆっくり見ましょう。",
+        "p": [
+          "「自分の直感が合っているか確かめてくれるか」と問うてみましょう。",
+          "カードは自分がもう気づいた事実と、認めたくない感情を指してくれます。",
+          "カードの答えを読んだあと、自分が感じた最初の気持ちを一行で書きましょう。"
+        ],
+        "w": "直感を否定しながらカードばかりに頼らないこと。自分の気配とカードを並べて見ましょう。"
+      }
+    ]
+  },
+  "fengshui": {
+    "chip": "風水・人相",
+    "title": "日柱で見る運を呼ぶ場所と人相のポイント",
+    "labels": [
+      "運を呼ぶ方位・空間",
+      "すぐ変えられる開運アイテム",
+      "人相・印象のポイント"
+    ],
+    "teaser": "あなたの{stem}の実際の家と方位ごとの風水の流れは、下の詳しいレポートで続きます。",
+    "items": [
+      {
+        "b": "甲は木の気が強く、窓辺と緑、東から運を受けやすいです。2027年は眠る場所の枕元を整え、机の上に青い葉を一つ置くだけで集中が変わります。朝日の入る場所を先に空けておきましょう。",
+        "p": [
+          "東・窓辺・緑が見える場所で運が生き返ります。",
+          "小さな鉢植え一つ、木の素材の小物がよく合います。",
+          "目線がはっきりして、あごを少し上げると信頼感が増します。額を出してみましょう。"
+        ],
+        "w": "窓を塞いで暗く過ごすと運が詰まります。朝はカーテンから開けましょう。"
+      },
+      {
+        "b": "乙はつるのように空間の流れに乗るタイプ。眠る場所の周りの鉢植えやカーテンの色を明るいミントやアイボリーに合わせると、楽さが増します。ドアを開けたとき風が滞らないよう周りを整え、カーテンとクッションの色を明るく合わせてみましょう。",
+        "p": [
+          "南東・ベランダのように風が通る空間で運がよくなります。",
+          "明るいミントやアイボリーのカーテン、小さな鉢植えがよく合います。",
+          "表情を柔らかく、話すとき口角を少し上げると好感が増します。"
+        ],
+        "w": "物が溢れて窮屈な部屋は運を塞ぎます。使わないものを三つ片付けましょう。"
+      },
+      {
+        "b": "丙は日光と明るい照明で運が生き返ります。2027年はカーテンを開けて日差しを入れ、家で一番光がよく入る場所に好きな物を置きましょう。カーテンを開けるだけで家の中の運がぐっと明るくなります。今日は一番明るい場所から拭いてみましょう。",
+        "p": [
+          "南・リビングのように日がよく当たる場所で運が上がります。",
+          "スタンド照明一つ、赤みのある小物がよく合います。",
+          "笑うときに目も一緒に笑う顔が強みです。視線を正面に置きましょう。"
+        ],
+        "w": "よく使う椅子の横が暗く散らかっていると運が落ちます。その場所から片付けましょう。"
+      },
+      {
+        "b": "丁はほのかな灯りと香りが似合うタイプ。眠る場所の周りに小さな照明を一つ置き、台所の火と水の流れを清潔に保つと運がよくなります。台所の火はきれいに、水は澄んで保つだけで家の運が変わります。",
+        "p": [
+          "南・台所・照明の近くで運を受けます。",
+          "小さな照明、ほのかな香りがよく合います。",
+          "目線が深く落ち着いています。話すとき相手の目を二秒見ると信頼が増します。"
+        ],
+        "w": "リビングの隅に消えた明かりや古い小物を積み上げないこと。今日一つは捨てましょう。"
+      },
+      {
+        "b": "戊は安定と重さがくれる運が強いです。2027年は家の中心を空けてベージュやブラウン系に合わせると心が落ち着きます。玄関とリビングの中心を空け、重い小物を一つ二つだけ残すと、心も一緒に軽くなります。",
+        "p": [
+          "中央・玄関のように家の中心になる場所で運がよくなります。",
+          "ベージュやブラウン系のラグ、陶器の小物がよく合います。",
+          "表情が落ち着き、どっしりした印象です。話をゆっくりはっきりしましょう。"
+        ],
+        "w": "玄関に物を積むと運が入ってきません。玄関から空けましょう。"
+      },
+      {
+        "b": "己は住まいの手入れがそのまま運を育てるタイプ。台所とお手洗いを清潔に保つと金運と体力が一緒に上がります。台所とお手洗い、収納を週に一か所ずつ整える習慣が、そのまま金運と体力につながります。",
+        "p": [
+          "台所・お手洗い・収納のように家の内側の空間で運が変わります。",
+          "倹約できる小物、整理箱、鉢植えの受け皿がよく合います。",
+          "顔が楽そうに見えるタイプです。眉間の力を抜くとより信頼されます。"
+        ],
+        "w": "収納の中まで整えないと、漏れるお金のように運も漏れます。引き出し一つから整理しましょう。"
+      },
+      {
+        "b": "庚は金属質で整理された空間がくれる運がいいです。眠る場所の要らない物を片付け、家の中に金属の飾りや丸い小物を一つ置くと運が澄みます。金属の小物とすっきりした整理が似合う空間で運が澄みます。",
+        "p": [
+          "西・北西・整理された空間で運が澄みます。",
+          "金属素材の小物、丸い形の時計や鏡がよく合います。",
+          "眉とあごの線がはっきりした印象です。表情の力を少し抜くと柔らかくなります。"
+        ],
+        "w": "楽だった部屋をそのままにすると古い運が積もります。季節ごとに一度整理しましょう。"
+      },
+      {
+        "b": "辛は品格と照明が似合うタイプ。2027年はリビングにホワイトやチャコール系のすっきりした小物を置き、鏡が眠る部屋を向かないようにしましょう。鏡をベッドに向けないように置き、リビングの色を三色ほどに合わせてみましょう。",
+        "p": [
+          "西・北西・すっきりしたリビングで運がよくなります。",
+          "ホワイトやチャコール系のすっきりした小物、上品な照明がよく合います。",
+          "肌がきれいなほうです。首と肩を伸ばすと品格が生きてきます。"
+        ],
+        "w": "複雑な色が多い部屋は心まで揺らします。色を三つに減らしてみましょう。"
+      },
+      {
+        "b": "壬は水のように流れる空間で運が生きています。2027年は寝室の北側や暗い場所に眠る場所を置き、家の水路である排水口と蛇口をよく手入れしましょう。排水口と蛇口を清潔にして、家の中に溜まった水がないか一度見て回りましょう。",
+        "p": [
+          "北・水路の近く・広く開けた空間で運が生き返ります。",
+          "水の音がする小物、ブルーやブラック系の布がよく合います。",
+          "目線が深く、視線が広く見えるほうです。目を頻繁にぱちぱちさせないよう意識してみましょう。"
+        ],
+        "w": "水を受けたまま放置すると運が溜まります。排水口と水受けを今日空けてみましょう。"
+      },
+      {
+        "b": "癸は静かで暗い空間で直感が澄むタイプ。2027年は眠る場所を暗く楽に作り、方位より照明の明るさと睡眠リズムから整えましょう。寝る三十分前には照明を落とし、画面を遠くして睡眠リズムから合わせてみましょう。",
+        "p": [
+          "北・暗い寝室・静かな空間で直感が澄みます。",
+          "遮光カーテン、ほのかな常夜灯、スカイブルーの小物がよく合います。",
+          "目線が落ち着き、感情が読み取りやすい顔です。表情をもう一度ゆるめてみましょう。"
+        ],
+        "w": "夜通し照明をつけておくと運が霞みます。寝る三十分前から明かりを落としてみましょう。"
+      }
+    ]
+  }
+};
+
+  const DAEUN_TAIL = {
+    forward: " さらに大運は順行。チャンスが来たら迷わず受け取るほうが実りが大きくなります。",
+    backward: " 大運は逆行。焦らず積み上げた土台を固めるほど大きく伸びます。"
+  };
+
+  function renderTopicDeep(key, sIdx, forward) {
+    const topic = TOPIC_DEEP[key] || TOPIC_DEEP.work;
+    const entry = topic.items[sIdx] || topic.items[0];
+    const stemName = STEMS_KJ[sIdx] + '（' + STEMS_YOMI[sIdx] + '）';
+    document.getElementById('topic-deep-chip').textContent = topic.chip;
+    document.getElementById('topic-deep-title').textContent = topic.title;
+    document.getElementById('topic-deep-body').textContent =
+      entry.b + (key === 'period' ? DAEUN_TAIL[forward ? 'forward' : 'backward'] : '');
+    const points = document.getElementById('topic-deep-points');
+    points.textContent = '';
+    entry.p.forEach(function(txt, i) {
+      const li = document.createElement('li');
+      li.className = 'topic-point';
+      const k = document.createElement('span');
+      k.className = 'topic-point-k';
+      k.textContent = topic.labels[i] || '';
+      const v = document.createElement('span');
+      v.className = 'topic-point-v';
+      v.textContent = txt;
+      li.appendChild(k);
+      li.appendChild(v);
+      points.appendChild(li);
+    });
+    document.getElementById('topic-deep-warn').textContent = entry.w;
+    document.getElementById('topic-deep-teaser').textContent = topic.teaser.replace('{stem}', stemName);
+    const card = document.getElementById('topic-deep');
+    card.setAttribute('data-topic', key);
+    card.querySelectorAll('.topic-cta').forEach(function(a) {
+      if (a.dataset.topicCta === key) a.removeAttribute('hidden');
+      else a.setAttribute('hidden', '');
+    });
+  }
+
   const CANONICAL_URL = 'https://wuju031.github.io/saju-2027-jp/';
 
   // 旧暦 → 西暦の表（韓国天文研究院の旧暦データ、1955〜2008の平月）
@@ -1736,6 +3395,8 @@
     const fKey = ft ? focus : (focus === 'work' || focus === 'money' || focus === 'love' ? focus : 'work');
     document.getElementById('r-focus-label').textContent = ft ? FOCUS_LABELS[focus] : FOCUS_LABELS[fKey];
     document.getElementById('r-focus-text').textContent = ft ? ft.text : stem[fKey];
+
+    renderTopicDeep(focus, sIdx, forward);
 
     document.getElementById('lock-1-title').textContent =
       STEMS_KJ[sIdx] + BRANCH_KJ[bIdx] + '日 2027年の勝負月・出費を抑える月';
